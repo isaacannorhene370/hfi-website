@@ -11,6 +11,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -19,6 +20,7 @@
               yellow: '#F4B400',
               blue: '#1D63B8',
               green: '#1E9E5A',
+              magenta: '#C2185B',
               dark: '#0F172A',
               light: '#F8FAFC'
             }
@@ -32,9 +34,46 @@
     }
   </script>
 
+  <script>
+    // Prevent flash of wrong theme
+    (function() {
+      const theme = localStorage.getItem('hfi-theme');
+      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+    function toggleTheme() {
+      const html = document.documentElement;
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        localStorage.setItem('hfi-theme', 'light');
+      } else {
+        html.classList.add('dark');
+        localStorage.setItem('hfi-theme', 'dark');
+      }
+    }
+  </script>
+
   <style>
     body { font-family: 'Ubuntu', sans-serif; }
     h1, h2, h3, h4, .font-display { font-family: 'Ubuntu', sans-serif; font-weight: 700; }
+
+    /* ===== DARK MODE GLOBAL ===== */
+    .dark .section-label { color: inherit; }
+    .dark .text-slate-900 { color: #f1f5f9; }
+    .dark .text-slate-800 { color: #e2e8f0; }
+    .dark .text-slate-700 { color: #cbd5e1; }
+    .dark .text-slate-600 { color: #94a3b8; }
+    .dark .text-slate-500 { color: #64748b; }
+    .dark .text-slate-400 { color: #475569; }
+    .dark .bg-white { background-color: #0f172a; }
+    .dark .border-slate-200 { border-color: #1e293b; }
+    .dark .border-slate-100 { border-color: #1e293b; }
+    .dark .bg-slate-100 { background-color: #1e293b; }
+    .dark .bg-slate-50 { background-color: #0f172a; }
+    .dark .border-slate-300 { border-color: #334155; }
+    .dark .text-slate-300 { color: #cbd5e1; }
+    .dark .text-slate-200 { color: #e2e8f0; }
 
     /* ===== WOODIN-STYLE PREMIUM ANIMATIONS ===== */
 
@@ -371,7 +410,7 @@
     }
   </style>
 </head>
-<body class="bg-white text-slate-900 antialiased selection:bg-hfi-yellow selection:text-slate-900">
+<body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-hfi-yellow selection:text-slate-900 transition-colors">
 
   <!-- SCROLL PROGRESS BAR -->
   <div id="scroll-progress" style="width: 0%;"></div>
@@ -390,14 +429,14 @@
   </div>
 
   <!-- STICKY NAVIGATION -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
 
       <!-- Logo -->
       <a href="#" class="flex items-center gap-3 group">
         <img loading="lazy" src="hfi-images/logo.jpg" alt="Healthy Future Initiative Ghana Logo" class="logo-spin w-14 h-14 rounded-full shrink-0 object-cover"/>
         <div class="leading-tight hidden sm:block">
-          <span class="block font-display font-black text-lg tracking-tight text-slate-900">
+          <span class="block font-display font-black text-lg tracking-tight text-slate-900 dark:text-white">
             Healthy Future
           </span>
           <span class="block font-body font-bold text-[10px] tracking-[0.28em] text-hfi-blue uppercase">
@@ -407,7 +446,7 @@
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center space-x-10 text-[11px] font-body font-bold uppercase tracking-[0.18em] text-slate-600">
+      <nav class="hidden lg:flex items-center space-x-10 text-[11px] font-body font-bold uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400">
         <a href="#programs" class="nav-link hover:text-hfi-blue transition">Our Programs</a>
         <a href="#story" class="nav-link hover:text-hfi-green transition">Our Story</a>
         <a href="#impact" class="nav-link hover:text-hfi-red transition">Branches</a>
@@ -417,10 +456,14 @@
 
       <!-- Actions -->
       <div class="flex items-center gap-3">
+        <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Toggle Dark Mode">
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
         <button onclick="openDonateModal()" class="bg-hfi-red hover:bg-red-700 text-white font-body font-bold text-[11px] uppercase tracking-[0.16em] px-6 py-3.5 transition hidden sm:block">
           Donate / MoMo
         </button>
-        <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-800" aria-label="Open Menu" onclick="toggleMobileMenu()">
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-800 dark:text-slate-200" aria-label="Open Menu" onclick="toggleMobileMenu()">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
@@ -544,12 +587,12 @@
   </section>
 
   <!-- 4b. PROGRAM CALENDAR — Current, Upcoming & Past -->
-  <section id="calendar" class="bg-slate-50 py-20 sm:py-28 border-y border-slate-100">
+  <section id="calendar" class="bg-slate-50 dark:bg-slate-900 py-20 sm:py-28 border-y border-slate-100 dark:border-slate-800 transition-colors">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="mb-14 reveal">
         <p class="section-label text-hfi-blue mb-3 reveal-letters">Stay Updated</p>
-        <h2 class="font-display font-black text-4xl sm:text-5xl tracking-tight text-slate-900 reveal-letters delay-1">Program Calendar</h2>
-        <p class="text-slate-500 text-sm max-w-lg mt-4 leading-relaxed">What&rsquo;s happening now, what&rsquo;s coming next, and what we&rsquo;ve accomplished together.</p>
+        <h2 class="font-display font-black text-4xl sm:text-5xl tracking-tight text-slate-900 dark:text-white reveal-letters delay-1">Program Calendar</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-sm max-w-lg mt-4 leading-relaxed">What&rsquo;s happening now, what&rsquo;s coming next, and what we&rsquo;ve accomplished together.</p>
       </div>
 
       <!-- ===== CURRENT PROGRAMS ===== -->
@@ -562,23 +605,23 @@
           <span class="text-[11px] font-body font-bold uppercase tracking-[0.14em] text-hfi-green/70 hidden sm:block">Current Programs</span>
         </div>
 
-        <a href="overview-health-clubs.html" class="group block bg-white border border-slate-200 rounded-xl p-6 sm:p-8 card-lift reveal hover:border-hfi-green/40 transition-all duration-300">
+        <a href="overview-health-clubs.html" class="group block bg-hfi-green rounded-xl p-6 sm:p-8 card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-green/30">
           <div class="flex flex-col sm:flex-row sm:items-center gap-4">
             <div class="flex-1">
               <div class="flex items-center gap-3 mb-3">
-                <span class="px-3 py-1 bg-hfi-green/10 text-hfi-green text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-hfi-green/20">2026 — Ongoing</span>
-                <span class="w-2 h-2 rounded-full bg-hfi-green animate-pulse"></span>
+                <span class="px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-white/30">2026 — Ongoing</span>
+                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
               </div>
-              <h3 class="font-display font-black text-xl sm:text-2xl text-slate-900 mb-2 group-hover:text-hfi-green transition">School Health Clubs Program</h3>
-              <p class="text-slate-500 text-sm leading-relaxed mb-4">Weekly health club sessions in 15+ basic schools across Kumasi, Accra, and Takoradi. Training peer health ambassadors and establishing school-based hygiene stations.</p>
+              <h3 class="font-display font-black text-xl sm:text-2xl text-white mb-2 group-hover:text-white/90 transition">School Health Clubs Program</h3>
+              <p class="text-white/80 text-sm leading-relaxed mb-4">Weekly health club sessions in 15+ basic schools across Kumasi, Accra, and Takoradi. Training peer health ambassadors and establishing school-based hygiene stations.</p>
               <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold uppercase rounded-full">Kumasi</span>
-                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold uppercase rounded-full">Accra</span>
-                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold uppercase rounded-full">Takoradi</span>
+                <span class="px-2.5 py-1 bg-white/20 text-white text-[10px] font-bold uppercase rounded-full">Kumasi</span>
+                <span class="px-2.5 py-1 bg-white/20 text-white text-[10px] font-bold uppercase rounded-full">Accra</span>
+                <span class="px-2.5 py-1 bg-white/20 text-white text-[10px] font-bold uppercase rounded-full">Takoradi</span>
               </div>
             </div>
             <div class="sm:text-right">
-              <span class="inline-flex items-center gap-2 text-hfi-green font-bold text-xs uppercase tracking-[0.14em] group-hover:gap-3 transition-all">
+              <span class="inline-flex items-center gap-2 text-white font-bold text-xs uppercase tracking-[0.14em] group-hover:gap-3 transition-all">
                 View Overview <span class="text-lg">&rarr;</span>
               </span>
             </div>
@@ -596,45 +639,46 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           <!-- Back-to-School WASH Drive — Sep 2026 -->
-          <a href="overview-wash-drive.html" class="group bg-white border border-slate-200 rounded-xl p-6 card-lift reveal hover:border-hfi-blue/40 transition-all duration-300 flex flex-col">
+          <a href="overview-wash-drive.html" class="group bg-hfi-blue rounded-xl p-6 card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-blue/30 flex flex-col">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 bg-hfi-blue/10 text-hfi-blue text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-hfi-blue/20">Sep 2026</span>
-              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Planned</span>
+              <span class="px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-white/30">Sep 2026</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">Planned</span>
             </div>
-            <h3 class="font-display font-black text-lg text-slate-900 mb-2 group-hover:text-hfi-blue transition leading-snug">Back-to-School WASH Drive</h3>
-            <p class="text-slate-500 text-sm leading-relaxed flex-1 mb-4">Handwashing stations and hygiene kits to 20 new basic schools at the start of the academic year.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-              <span class="px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] font-bold uppercase rounded">20 Schools</span>
-              <span class="text-hfi-blue font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+            <h3 class="font-display font-black text-lg text-white mb-2 leading-snug">Back-to-School WASH Drive</h3>
+            <p class="text-white/80 text-sm leading-relaxed flex-1 mb-4">Handwashing stations and hygiene kits to 20 new basic schools at the start of the academic year.</p>
+            <div class="flex items-center justify-between pt-4 border-t border-white/20">
+              <span class="px-2 py-0.5 bg-white/20 text-white text-[10px] font-bold uppercase rounded">20 Schools</span>
+              <span class="text-white font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
           </a>
 
           <!-- NHIS Renewal Campaign — Nov 2026 -->
-          <a href="overview-nhis.html" class="group bg-white border border-slate-200 rounded-xl p-6 card-lift reveal delay-1 hover:border-hfi-blue/40 transition-all duration-300 flex flex-col">
+          <a href="overview-nhis.html" class="group bg-hfi-blue rounded-xl p-6 card-lift reveal delay-1 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-blue/30 flex flex-col">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 bg-hfi-blue/10 text-hfi-blue text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-hfi-blue/20">Nov 2026</span>
-              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Planned</span>
+              <span class="px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-white/30">Nov 2026</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">Planned</span>
             </div>
-            <h3 class="font-display font-black text-lg text-slate-900 mb-2 group-hover:text-hfi-blue transition leading-snug">NHIS Renewal Campaign</h3>
-            <p class="text-slate-500 text-sm leading-relaxed flex-1 mb-4">Community-wide National Health Insurance Scheme registration and renewal support for families.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-              <span class="px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] font-bold uppercase rounded">All Branches</span>
-              <span class="text-hfi-blue font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+            <h3 class="font-display font-black text-lg text-white mb-2 leading-snug">NHIS Renewal Campaign</h3>
+            <p class="text-white/80 text-sm leading-relaxed flex-1 mb-4">Community-wide National Health Insurance Scheme registration and renewal support for families.</p>
+            <div class="flex items-center justify-between pt-4 border-t border-white/20">
+              <span class="px-2 py-0.5 bg-white/20 text-white text-[10px] font-bold uppercase rounded">All Branches</span>
+              <span class="text-white font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
           </a>
 
           <!-- Kidmas Xperience 2026 — 19 Dec 2026 -->
-          <a href="overview-kidmas-2026.html" class="group bg-white border-2 border-hfi-yellow/40 rounded-xl p-6 card-lift reveal delay-2 hover:border-hfi-yellow transition-all duration-300 flex flex-col relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-20 h-20 bg-hfi-yellow/10 rounded-full -mr-6 -mt-6"></div>
+          <a href="overview-kidmas-2026.html" class="group bg-hfi-yellow rounded-xl p-6 card-lift reveal delay-2 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-yellow/40 flex flex-col relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -mr-8 -mt-8"></div>
+            <div class="absolute bottom-0 left-0 w-16 h-16 bg-white/10 rounded-full -ml-6 -mb-6"></div>
             <div class="flex items-center justify-between mb-4 relative">
-              <span class="px-3 py-1 bg-hfi-yellow text-slate-950 text-[10px] font-black uppercase tracking-[0.14em] rounded-full">19 Dec 2026</span>
-              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-hfi-yellow">Registration Open</span>
+              <span class="px-3 py-1 bg-slate-950 text-hfi-yellow text-[10px] font-black uppercase tracking-[0.14em] rounded-full">19 Dec 2026</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-950">Registration Open</span>
             </div>
-            <h3 class="font-display font-black text-lg text-slate-900 mb-2 group-hover:text-hfi-yellow transition leading-snug">Kidmas Xperience 2026</h3>
-            <p class="text-slate-500 text-sm leading-relaxed flex-1 mb-4">Our biggest outreach yet&mdash;3 cities, free screenings, NHIS renewals, festive meals, and hygiene packs for 500+ children.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-              <span class="px-2 py-0.5 bg-hfi-yellow/20 text-slate-800 text-[10px] font-black uppercase rounded">500+ Kids</span>
-              <span class="text-hfi-yellow font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+            <h3 class="font-display font-black text-lg text-slate-950 mb-2 leading-snug">Kidmas Xperience 2026</h3>
+            <p class="text-slate-800 text-sm leading-relaxed flex-1 mb-4">Our biggest outreach yet&mdash;3 cities, free screenings, NHIS renewals, festive meals, and hygiene packs for 500+ children.</p>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-950/20">
+              <span class="px-2 py-0.5 bg-slate-950 text-hfi-yellow text-[10px] font-black uppercase rounded">500+ Kids</span>
+              <span class="text-slate-950 font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
           </a>
         </div>
@@ -643,51 +687,51 @@
       <!-- ===== PAST PROGRAMS ===== -->
       <div>
         <div class="flex items-center gap-4 mb-6 reveal">
-          <span class="px-4 py-2 bg-slate-200 text-slate-600 text-[11px] font-black uppercase tracking-[0.16em] rounded-full">Completed</span>
-          <div class="flex-1 h-px bg-slate-200"></div>
-          <span class="text-[11px] font-body font-bold uppercase tracking-[0.14em] text-slate-400 hidden sm:block">Past Programs</span>
+          <span class="px-4 py-2 bg-hfi-magenta text-white text-[11px] font-black uppercase tracking-[0.16em] rounded-full">Completed</span>
+          <div class="flex-1 h-px bg-hfi-magenta/20"></div>
+          <span class="text-[11px] font-body font-bold uppercase tracking-[0.14em] text-hfi-magenta/70 hidden sm:block">Past Programs</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           <!-- Menstrual Hygiene Day — May 2026 -->
-          <a href="overview-menstrual.html" class="group bg-white border border-slate-200 rounded-xl p-6 card-lift reveal hover:border-slate-400 transition-all duration-300 flex flex-col opacity-80 hover:opacity-100">
+          <a href="overview-menstrual.html" class="group bg-hfi-magenta rounded-xl p-6 card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/30 flex flex-col">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-[0.14em] rounded-full">May 2026</span>
-              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-hfi-green">Completed</span>
+              <span class="px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-white/30">May 2026</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">Completed</span>
             </div>
-            <h3 class="font-display font-black text-lg text-slate-900 mb-2 leading-snug">Menstrual Hygiene Day Outreach</h3>
-            <p class="text-slate-500 text-sm leading-relaxed flex-1 mb-4">Dignity kits distributed and safe-space sessions held for girls across all three branch cities.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-              <span class="px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] font-bold uppercase rounded">All Branches</span>
-              <span class="text-slate-400 font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+            <h3 class="font-display font-black text-lg text-white mb-2 leading-snug">Menstrual Hygiene Day Outreach</h3>
+            <p class="text-white/80 text-sm leading-relaxed flex-1 mb-4">Dignity kits distributed and safe-space sessions held for girls across all three branch cities.</p>
+            <div class="flex items-center justify-between pt-4 border-t border-white/20">
+              <span class="px-2 py-0.5 bg-white/20 text-white text-[10px] font-bold uppercase rounded">All Branches</span>
+              <span class="text-white font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
           </a>
 
           <!-- World Oral Hygiene Day — Mar 2026 -->
-          <a href="overview-oral-hygiene.html" class="group bg-white border border-slate-200 rounded-xl p-6 card-lift reveal delay-1 hover:border-slate-400 transition-all duration-300 flex flex-col opacity-80 hover:opacity-100">
+          <a href="overview-oral-hygiene.html" class="group bg-hfi-magenta rounded-xl p-6 card-lift reveal delay-1 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/30 flex flex-col">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-[0.14em] rounded-full">Mar 2026</span>
-              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-hfi-green">Completed</span>
+              <span class="px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-white/30">Mar 2026</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">Completed</span>
             </div>
-            <h3 class="font-display font-black text-lg text-slate-900 mb-2 leading-snug">World Oral Hygiene Day</h3>
-            <p class="text-slate-500 text-sm leading-relaxed flex-1 mb-4">Tooth-brushing demonstrations and oral health education across 12 basic schools.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-              <span class="px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] font-bold uppercase rounded">Kumasi + Takoradi</span>
-              <span class="text-slate-400 font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+            <h3 class="font-display font-black text-lg text-white mb-2 leading-snug">World Oral Hygiene Day</h3>
+            <p class="text-white/80 text-sm leading-relaxed flex-1 mb-4">Tooth-brushing demonstrations and oral health education across 12 basic schools.</p>
+            <div class="flex items-center justify-between pt-4 border-t border-white/20">
+              <span class="px-2 py-0.5 bg-white/20 text-white text-[10px] font-bold uppercase rounded">Kumasi + Takoradi</span>
+              <span class="text-white font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
           </a>
 
           <!-- Kidmas Xperience 2025 — Dec 2025 -->
-          <a href="overview-kidmas-2025.html" class="group bg-white border border-slate-200 rounded-xl p-6 card-lift reveal delay-2 hover:border-slate-400 transition-all duration-300 flex flex-col opacity-80 hover:opacity-100">
+          <a href="overview-kidmas-2025.html" class="group bg-hfi-magenta rounded-xl p-6 card-lift reveal delay-2 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/30 flex flex-col">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-[0.14em] rounded-full">Dec 2025</span>
-              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-hfi-green">Completed</span>
+              <span class="px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-white/30">Dec 2025</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">Completed</span>
             </div>
-            <h3 class="font-display font-black text-lg text-slate-900 mb-2 leading-snug">Kidmas Xperience 2025</h3>
-            <p class="text-slate-500 text-sm leading-relaxed flex-1 mb-4">Flagship December outreach in Kumasi&mdash;free screenings, NHIS renewals, meals, and hygiene packs.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-              <span class="px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] font-bold uppercase rounded">200+ Kids</span>
-              <span class="text-slate-400 font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+            <h3 class="font-display font-black text-lg text-white mb-2 leading-snug">Kidmas Xperience 2025</h3>
+            <p class="text-white/80 text-sm leading-relaxed flex-1 mb-4">Flagship December outreach in Kumasi&mdash;free screenings, NHIS renewals, meals, and hygiene packs.</p>
+            <div class="flex items-center justify-between pt-4 border-t border-white/20">
+              <span class="px-2 py-0.5 bg-white/20 text-white text-[10px] font-bold uppercase rounded">200+ Kids</span>
+              <span class="text-white font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
           </a>
         </div>
@@ -840,7 +884,7 @@
   </section>
 
   <!-- 5. FOUNDER -->
-  <section id="founder" class="bg-slate-50 py-20 sm:py-28">
+  <section id="founder" class="bg-slate-50 dark:bg-slate-900 py-20 sm:py-28 transition-colors">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-5 reveal-left">
@@ -916,7 +960,7 @@
   </section>
 
   <!-- 7. BLOG / LATEST NEWS -->
-  <section id="blog" class="bg-slate-50 py-20 sm:py-28">
+  <section id="blog" class="bg-slate-50 dark:bg-slate-900 py-20 sm:py-28 transition-colors">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-14 gap-4 reveal">
         <div>
@@ -1095,19 +1139,19 @@
   </section>
 
   <!-- 11. NEWSLETTER -->
-  <section class="py-16 sm:py-20 border-t border-slate-200">
+  <section class="py-16 sm:py-20 border-t border-slate-200 dark:border-slate-800 transition-colors">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
       <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 tracking-tight mb-3 reveal-letters">Newsletter</h2>
       <p class="text-sm text-slate-500 mb-8">Subscribe for the latest updates on our programs, events, and impact stories.</p>
       <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
-        <input type="email" placeholder="Your email address" required class="nl-input flex-1 px-5 py-3.5 border border-slate-300 text-sm focus:outline-none transition"/>
+        <input type="email" placeholder="Your email address" required class="nl-input flex-1 px-5 py-3.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none transition"/>
         <button type="submit" class="bg-slate-950 hover:bg-slate-800 text-white font-body font-bold text-[11px] uppercase tracking-[0.16em] px-8 py-3.5 transition">Subscribe</button>
       </form>
     </div>
   </section>
 
   <!-- 12. FOOTER -->
-  <footer class="bg-white border-t border-slate-200">
+  <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 transition-colors">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-16">
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10">
 
