@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="preload" href="hfi-images/logo.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="hfi-images/hero-video.mp4" as="video" type="video/mp4">
 
   <script>
     tailwind.config = {
@@ -75,9 +77,15 @@
     .dark .text-slate-300 { color: #cbd5e1; }
     .dark .text-slate-200 { color: #e2e8f0; }
 
+    /* Performance: skip rendering off-screen sections */
+    #calendar, #story, #all-programs, #founder, #impact, #blog, #sponsor, #collaborate {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 800px;
+    }
+
     /* ===== WOODIN-STYLE PREMIUM ANIMATIONS ===== */
 
-    /* Base reveal — fadeInUp (Woodin's signature) */
+    /* Base reveal â€” fadeInUp (Woodin's signature) */
     .reveal {
       opacity: 0;
       transform: translateY(60px);
@@ -141,7 +149,7 @@
       letter-spacing: 0.25em;
     }
 
-    /* Stagger delays — longer, more cinematic */
+    /* Stagger delays â€” longer, more cinematic */
     .delay-1 { transition-delay: 0.15s; }
     .delay-2 { transition-delay: 0.3s; }
     .delay-3 { transition-delay: 0.45s; }
@@ -434,7 +442,7 @@
 
       <!-- Logo -->
       <a href="#" class="flex items-center gap-3 group">
-        <img loading="lazy" src="hfi-images/logo.jpg" alt="Healthy Future Initiative Ghana Logo" class="logo-spin w-14 h-14 rounded-full shrink-0 object-cover"/>
+        <img fetchpriority="high" decoding="async" src="hfi-images/logo.jpg" alt="Healthy Future Initiative Ghana Logo" class="logo-spin w-14 h-14 rounded-full shrink-0 object-cover"/>
         <div class="leading-tight hidden sm:block">
           <span class="block font-display font-black text-lg tracking-tight text-slate-900 dark:text-white">
             Healthy Future
@@ -522,7 +530,7 @@
     </div>
   </section>
 
-  <!-- 2. FEATURED PROGRAMS — Asymmetric editorial grid -->
+  <!-- 2. FEATURED PROGRAMS â€” Asymmetric editorial grid -->
   <section id="programs" class="py-20 sm:py-28 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
     <div class="mb-14 reveal">
       <p class="section-label text-hfi-blue mb-3 reveal-letters">Core Interventions</p>
@@ -534,7 +542,7 @@
 
       <!-- Main Featured: Kidmas Xperience (7 cols) -->
       <div class="lg:col-span-7 editorial-card card-lift relative group overflow-hidden bg-slate-900 min-h-[520px] flex flex-col justify-end reveal-scale">
-        <img loading="lazy" src="hfi-images/featured-outreach.jpg" alt="Annual Kidmas Xperience" class="absolute inset-0 w-full h-full object-cover opacity-65"/>
+        <img loading="lazy" decoding="async" src="hfi-images/featured-outreach.webp" alt="Annual Kidmas Xperience" class="absolute inset-0 w-full h-full object-cover opacity-65"/>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
         <div class="relative z-10 p-8 sm:p-12">
           <span class="section-label text-hfi-yellow block mb-3">Annual Flagship Outreach</span>
@@ -549,7 +557,7 @@
 
         <!-- WASH & School Sanitation -->
         <div class="editorial-card card-lift relative group overflow-hidden bg-slate-900 min-h-[240px] flex flex-col justify-end reveal-scale delay-1">
-          <img loading="lazy" src="hfi-images/featured-wash.jpg" alt="Global Handwashing Education" class="absolute inset-0 w-full h-full object-cover opacity-60"/>
+          <img loading="lazy" decoding="async" src="hfi-images/featured-wash.webp" alt="Global Handwashing Education" class="absolute inset-0 w-full h-full object-cover opacity-60"/>
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
           <div class="relative z-10 p-6 sm:p-8">
             <span class="section-label text-hfi-green block mb-2">WASH &amp; School Sanitation</span>
@@ -561,7 +569,7 @@
 
         <!-- Clean Child, Bright Future -->
         <div class="editorial-card card-lift relative group overflow-hidden bg-slate-900 min-h-[240px] flex flex-col justify-end reveal-scale delay-2">
-          <img loading="lazy" src="hfi-images/featured-hygiene.jpg" alt="Oral and Personal Hygiene" class="absolute inset-0 w-full h-full object-cover opacity-60"/>
+          <img loading="lazy" decoding="async" src="hfi-images/featured-hygiene.webp" alt="Oral and Personal Hygiene" class="absolute inset-0 w-full h-full object-cover opacity-60"/>
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
           <div class="relative z-10 p-6 sm:p-8">
             <span class="section-label text-hfi-red block mb-2">Clean Child, Bright Future</span>
@@ -573,9 +581,9 @@
       </div>
     </div>
 
-    <!-- Preventive Disease Control — Full width card -->
+    <!-- Preventive Disease Control â€” Full width card -->
     <div class="mt-5 editorial-card card-lift relative group overflow-hidden bg-slate-900 min-h-[300px] flex flex-col justify-end reveal-scale delay-1">
-      <img loading="lazy" src="hfi-images/post5.jpg" alt="Malaria and Diarrhea Prevention" class="absolute inset-0 w-full h-full object-cover opacity-55"/>
+      <img loading="lazy" decoding="async" src="hfi-images/post5.webp" alt="Malaria and Diarrhea Prevention" class="absolute inset-0 w-full h-full object-cover opacity-55"/>
       <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
       <div class="relative z-10 p-8 sm:p-12 max-w-3xl">
         <span class="section-label text-hfi-blue block mb-3">Preventive Disease Control</span>
@@ -586,7 +594,7 @@
     </div>
   </section>
 
-  <!-- 4b. PROGRAM CALENDAR — Current, Upcoming & Past -->
+  <!-- 4b. PROGRAM CALENDAR â€” Current, Upcoming & Past -->
   <section id="calendar" class="bg-slate-50 dark:bg-slate-900 py-20 sm:py-28 border-y border-slate-100 dark:border-slate-800 transition-colors">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="mb-14 reveal">
@@ -605,11 +613,14 @@
           <span class="text-[11px] font-body font-bold uppercase tracking-[0.14em] text-hfi-green/70 hidden sm:block">Current Programs</span>
         </div>
 
-        <a href="overview-health-clubs.html" class="group block bg-hfi-green rounded-xl p-6 sm:p-8 card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-green/30">
+        <a href="overview-health-clubs.html" class="group block bg-gradient-to-br from-hfi-green via-emerald-600 to-teal-700 rounded-xl p-6 sm:p-8 card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-green/40 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -mr-16 -mt-16"></div>
+          <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full -ml-12 -mb-12"></div>
+          <div class="relative">
           <div class="flex flex-col sm:flex-row sm:items-center gap-4">
             <div class="flex-1">
               <div class="flex items-center gap-3 mb-3">
-                <span class="px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-white/30">2026 — Ongoing</span>
+                <span class="px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-white/30">2026 â€” Ongoing</span>
                 <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
               </div>
               <h3 class="font-display font-black text-xl sm:text-2xl text-white mb-2 group-hover:text-white/90 transition">School Health Clubs Program</h3>
@@ -626,6 +637,7 @@
               </span>
             </div>
           </div>
+          </div>
         </a>
       </div>
 
@@ -638,8 +650,9 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          <!-- Back-to-School WASH Drive — Sep 2026 -->
-          <a href="overview-wash-drive.html" class="group bg-hfi-blue rounded-xl overflow-hidden card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-blue/30 flex flex-col">
+          <!-- Back-to-School WASH Drive â€” Sep 2026 -->
+          <a href="overview-wash-drive.html" class="group bg-gradient-to-br from-hfi-blue via-blue-600 to-indigo-700 rounded-xl overflow-hidden card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-blue/40 flex flex-col relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-12 -mt-12"></div>
             <div class="bg-white/15 px-6 py-5 border-b border-white/20">
               <div class="flex items-baseline gap-2">
                 <span class="font-display font-black text-5xl sm:text-6xl text-white leading-none">01</span>
@@ -660,8 +673,9 @@
             </div>
           </a>
 
-          <!-- NHIS Renewal Campaign — Nov 2026 -->
-          <a href="overview-nhis.html" class="group bg-hfi-blue rounded-xl overflow-hidden card-lift reveal delay-1 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-blue/30 flex flex-col">
+          <!-- NHIS Renewal Campaign â€” Nov 2026 -->
+          <a href="overview-nhis.html" class="group bg-gradient-to-br from-hfi-blue via-blue-600 to-indigo-700 rounded-xl overflow-hidden card-lift reveal delay-1 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-blue/40 flex flex-col relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-12 -mt-12"></div>
             <div class="bg-white/15 px-6 py-5 border-b border-white/20">
               <div class="flex items-baseline gap-2">
                 <span class="font-display font-black text-5xl sm:text-6xl text-white leading-none">15</span>
@@ -682,9 +696,10 @@
             </div>
           </a>
 
-          <!-- Kidmas Xperience 2026 — 19 Dec 2026 -->
-          <a href="overview-kidmas-2026.html" class="group bg-hfi-yellow rounded-xl overflow-hidden card-lift reveal delay-2 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-yellow/40 flex flex-col relative">
-            <div class="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -mr-8 -mt-8"></div>
+          <!-- Kidmas Xperience 2026 â€” 19 Dec 2026 -->
+          <a href="overview-kidmas-2026.html" class="group bg-gradient-to-br from-hfi-yellow via-amber-400 to-orange-400 rounded-xl overflow-hidden card-lift reveal delay-2 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-yellow/50 flex flex-col relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/15 rounded-full -mr-12 -mt-12"></div>
+            <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full -ml-10 -mb-10"></div>
             <div class="bg-slate-950/15 px-6 py-5 border-b border-slate-950/20 relative">
               <div class="flex items-baseline gap-2">
                 <span class="font-display font-black text-5xl sm:text-6xl text-slate-950 leading-none">19</span>
@@ -716,8 +731,9 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          <!-- Menstrual Hygiene Day — May 2026 -->
-          <a href="overview-menstrual.html" class="group bg-hfi-magenta rounded-xl overflow-hidden card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/30 flex flex-col">
+          <!-- Menstrual Hygiene Day â€” May 2026 -->
+          <a href="overview-menstrual.html" class="group bg-gradient-to-br from-hfi-magenta via-pink-600 to-purple-700 rounded-xl overflow-hidden card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/40 flex flex-col relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-12 -mt-12"></div>
             <div class="bg-white/15 px-6 py-5 border-b border-white/20">
               <div class="flex items-baseline gap-2">
                 <span class="font-display font-black text-5xl sm:text-6xl text-white leading-none">28</span>
@@ -738,8 +754,9 @@
             </div>
           </a>
 
-          <!-- World Oral Hygiene Day — Mar 2026 -->
-          <a href="overview-oral-hygiene.html" class="group bg-hfi-magenta rounded-xl overflow-hidden card-lift reveal delay-1 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/30 flex flex-col">
+          <!-- World Oral Hygiene Day â€” Mar 2026 -->
+          <a href="overview-oral-hygiene.html" class="group bg-gradient-to-br from-hfi-magenta via-pink-600 to-purple-700 rounded-xl overflow-hidden card-lift reveal delay-1 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/40 flex flex-col relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-12 -mt-12"></div>
             <div class="bg-white/15 px-6 py-5 border-b border-white/20">
               <div class="flex items-baseline gap-2">
                 <span class="font-display font-black text-5xl sm:text-6xl text-white leading-none">20</span>
@@ -760,8 +777,9 @@
             </div>
           </a>
 
-          <!-- Kidmas Xperience 2025 — Dec 2025 -->
-          <a href="overview-kidmas-2025.html" class="group bg-hfi-magenta rounded-xl overflow-hidden card-lift reveal delay-2 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/30 flex flex-col">
+          <!-- Kidmas Xperience 2025 â€” Dec 2025 -->
+          <a href="overview-kidmas-2025.html" class="group bg-gradient-to-br from-hfi-magenta via-pink-600 to-purple-700 rounded-xl overflow-hidden card-lift reveal delay-2 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/40 flex flex-col relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-12 -mt-12"></div>
             <div class="bg-white/15 px-6 py-5 border-b border-white/20">
               <div class="flex items-baseline gap-2">
                 <span class="font-display font-black text-5xl sm:text-6xl text-white leading-none">20</span>
@@ -786,10 +804,10 @@
     </div>
   </section>
 
-  <!-- 5. SPOTLIGHT & LEADERSHIP — Full-width dark image with justified text -->
+  <!-- 5. SPOTLIGHT & LEADERSHIP â€” Full-width dark image with justified text -->
   <section id="story" class="relative bg-slate-900 overflow-hidden">
     <div class="absolute inset-0">
-      <img loading="lazy" src="hfi-images/post8.jpg" alt="HFI community gathering" class="parallax-img w-full h-full object-cover opacity-30"/>
+      <img loading="lazy" decoding="async" src="hfi-images/post8.webp" alt="HFI community gathering" class="parallax-img w-full h-full object-cover opacity-30"/>
     </div>
     <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-24 sm:py-32">
       <div class="max-w-2xl ml-auto bg-white/95 backdrop-blur-sm p-8 sm:p-12 reveal-right">
@@ -835,7 +853,7 @@
     </div>
   </section>
 
-  <!-- 4. ALL PROGRAMS — Tabbed Grid -->
+  <!-- 4. ALL PROGRAMS â€” Tabbed Grid -->
   <section id="all-programs" class="py-20 sm:py-28 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
     <div class="mb-10 reveal">
       <p class="section-label text-hfi-yellow mb-3 reveal-letters">Explore Our Work</p>
@@ -858,7 +876,7 @@
 
       <!-- Kidmas Xperience -->
       <div class="program-card editorial-card group relative overflow-hidden bg-slate-900 min-h-[380px] flex flex-col justify-end reveal-scale" data-category="outreach">
-        <img loading="lazy" src="hfi-images/program-outreach.jpg" alt="Kidmas Xperience" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
+        <img loading="lazy" decoding="async" src="hfi-images/program-outreach.webp" alt="Kidmas Xperience" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
         <div class="relative z-10 p-6">
           <span class="section-label text-hfi-yellow block mb-2">Outreach</span>
@@ -870,7 +888,7 @@
 
       <!-- Handwashing Education -->
       <div class="program-card editorial-card group relative overflow-hidden bg-slate-900 min-h-[380px] flex flex-col justify-end reveal-scale delay-1" data-category="wash">
-        <img loading="lazy" src="hfi-images/program-wash.jpg" alt="Handwashing Education" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
+        <img loading="lazy" decoding="async" src="hfi-images/program-wash.webp" alt="Handwashing Education" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
         <div class="relative z-10 p-6">
           <span class="section-label text-hfi-green block mb-2">WASH</span>
@@ -882,7 +900,7 @@
 
       <!-- Oral & Personal Hygiene -->
       <div class="program-card editorial-card group relative overflow-hidden bg-slate-900 min-h-[380px] flex flex-col justify-end reveal-scale delay-2" data-category="hygiene">
-        <img loading="lazy" src="hfi-images/program-hygiene.jpg" alt="Oral Hygiene" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
+        <img loading="lazy" decoding="async" src="hfi-images/program-hygiene.webp" alt="Oral Hygiene" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
         <div class="relative z-10 p-6">
           <span class="section-label text-hfi-red block mb-2">Hygiene</span>
@@ -894,7 +912,7 @@
 
       <!-- Malaria & Diarrhea Prevention -->
       <div class="program-card editorial-card group relative overflow-hidden bg-slate-900 min-h-[380px] flex flex-col justify-end reveal-scale delay-3" data-category="prevention">
-        <img loading="lazy" src="hfi-images/program-prevention.webp" alt="Disease Prevention" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
+        <img loading="lazy" decoding="async" src="hfi-images/program-prevention.webp" alt="Disease Prevention" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
         <div class="relative z-10 p-6">
           <span class="section-label text-hfi-blue block mb-2">Prevention</span>
@@ -906,7 +924,7 @@
 
       <!-- Youth Health Ambassadors -->
       <div class="program-card editorial-card group relative overflow-hidden bg-slate-900 min-h-[380px] flex flex-col justify-end reveal-scale delay-4" data-category="leadership">
-        <img loading="lazy" src="hfi-images/program-leadership.jpg" alt="Youth Ambassadors" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
+        <img loading="lazy" decoding="async" src="hfi-images/program-leadership.webp" alt="Youth Ambassadors" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
         <div class="relative z-10 p-6">
           <span class="section-label text-hfi-yellow block mb-2">Leadership</span>
@@ -918,7 +936,7 @@
 
       <!-- Community Health Screenings -->
       <div class="program-card editorial-card group relative overflow-hidden bg-slate-900 min-h-[380px] flex flex-col justify-end reveal-scale delay-5" data-category="screening">
-        <img loading="lazy" src="hfi-images/program-screening.webp" alt="Health Screenings" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
+        <img loading="lazy" decoding="async" src="hfi-images/program-screening.webp" alt="Health Screenings" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
         <div class="relative z-10 p-6">
           <span class="section-label text-hfi-green block mb-2">Screenings</span>
@@ -936,7 +954,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-5 reveal-left">
           <div class="relative">
-            <img loading="lazy" src="hfi-images/founder.jpg" alt="Miss Abigail Ewurabena Yeboah, Founder" class="w-full aspect-[3/4] object-cover object-top" onerror="this.onerror=null; this.src='hfi-images/post11.jpg';"/>
+            <img loading="lazy" decoding="async" src="hfi-images/founder.webp" alt="Miss Abigail Ewurabena Yeboah, Founder" class="w-full aspect-[3/4] object-cover object-top" onerror="this.onerror=null; this.src='hfi-images/post11.jpg';"/>
             <div class="absolute -bottom-4 -right-4 w-24 h-24 border-4 border-hfi-yellow float-anim"></div>
           </div>
         </div>
@@ -955,7 +973,7 @@
     </div>
   </section>
 
-  <!-- 6. NATIONWIDE FOOTPRINT — Branches -->
+  <!-- 6. NATIONWIDE FOOTPRINT â€” Branches -->
   <section id="impact" class="py-20 sm:py-28 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
     <div class="mb-14 reveal">
       <p class="section-label text-hfi-red mb-3 reveal-letters">Nationwide Footprint</p>
@@ -966,7 +984,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <!-- Kumasi Branch -->
       <div class="group branch-card card-lift relative overflow-hidden bg-slate-900 min-h-[420px] flex flex-col justify-end editorial-card reveal-scale">
-        <img loading="lazy" src="hfi-images/post1.jpg" alt="Kumasi Branch" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 transition duration-700"/>
+        <img loading="lazy" decoding="async" src="hfi-images/post1.webp" alt="Kumasi Branch" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 transition duration-700"/>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
         <div class="relative z-10 p-8">
           <span class="section-label text-hfi-yellow block mb-1">Headquarters</span>
@@ -979,7 +997,7 @@
       </div>
       <!-- Accra Branch -->
       <div class="group branch-card card-lift relative overflow-hidden bg-slate-900 min-h-[420px] flex flex-col justify-end editorial-card reveal-scale delay-1">
-        <img loading="lazy" src="hfi-images/post8.jpg" alt="Accra Branch" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 transition duration-700"/>
+        <img loading="lazy" decoding="async" src="hfi-images/post8.webp" alt="Accra Branch" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 transition duration-700"/>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
         <div class="relative z-10 p-8">
           <span class="section-label text-hfi-blue block mb-1">Greater Accra</span>
@@ -992,7 +1010,7 @@
       </div>
       <!-- Takoradi Branch -->
       <div class="group branch-card card-lift relative overflow-hidden bg-slate-900 min-h-[420px] flex flex-col justify-end editorial-card reveal-scale delay-2">
-        <img loading="lazy" src="hfi-images/post4.jpg" alt="Takoradi Branch" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 transition duration-700"/>
+        <img loading="lazy" decoding="async" src="hfi-images/post4.webp" alt="Takoradi Branch" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 transition duration-700"/>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
         <div class="relative z-10 p-8">
           <span class="section-label text-hfi-green block mb-1">Western Region</span>
@@ -1021,14 +1039,14 @@
         <!-- Blog Card 1 -->
         <article class="editorial-card blog-card group bg-white border border-slate-200 overflow-hidden reveal-left">
           <div class="overflow-hidden h-56">
-            <img loading="lazy" src="hfi-images/post2.jpg" alt="Kidmas Xperience 2026" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+            <img loading="lazy" decoding="async" src="hfi-images/post2.webp" alt="Kidmas Xperience 2026" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
           </div>
           <div class="p-6">
             <div class="flex items-center gap-3 mb-3">
               <span class="section-label text-hfi-red">Event</span>
               <span class="text-[11px] text-slate-400">Dec 2026</span>
             </div>
-            <h3 class="font-display font-black text-xl text-slate-900 mb-2 leading-snug">Kidmas Xperience 2026 — Registration Open</h3>
+            <h3 class="font-display font-black text-xl text-slate-900 mb-2 leading-snug">Kidmas Xperience 2026 â€” Registration Open</h3>
             <p class="text-sm text-slate-500 leading-relaxed mb-4">Our flagship December outreach returns with free screenings, NHIS renewals, meals, and hygiene packs for underserved children.</p>
             <a href="https://www.instagram.com/healthyfuture_initiativegh/" target="_blank" rel="noopener noreferrer" class="text-hfi-blue font-bold text-xs uppercase tracking-[0.14em] hover:text-hfi-red transition">Read More &rarr;</a>
           </div>
@@ -1037,7 +1055,7 @@
         <!-- Blog Card 2 -->
         <article class="editorial-card blog-card group bg-white border border-slate-200 overflow-hidden reveal-right">
           <div class="overflow-hidden h-56">
-            <img loading="lazy" src="hfi-images/blog-menstrual.webp" alt="Menstrual Hygiene Day" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+            <img loading="lazy" decoding="async" src="hfi-images/blog-menstrual.webp" alt="Menstrual Hygiene Day" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
           </div>
           <div class="p-6">
             <div class="flex items-center gap-3 mb-3">
@@ -1065,7 +1083,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       <!-- Oral Care Pack -->
       <div class="card-lift bg-white border border-slate-200 p-6 flex flex-col reveal-scale">
-        <div class="text-3xl mb-4 kit-icon">🦷</div>
+        <div class="text-3xl mb-4 kit-icon">ðŸ¦·</div>
         <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Oral Care Pack</h3>
         <p class="text-sm text-slate-500 leading-relaxed flex-1 mb-4">Includes soft-bristle toothbrush, fluoride toothpaste, and an illustrated brushing chart.</p>
         <button onclick="openDonateModal()" class="btn-ripple w-full bg-hfi-blue hover:bg-blue-700 text-white font-body font-bold text-[11px] uppercase tracking-[0.16em] py-3 transition">Sponsor Pack</button>
@@ -1073,7 +1091,7 @@
 
       <!-- Girl's Dignity Kit -->
       <div class="card-lift bg-white border border-slate-200 p-6 flex flex-col reveal-scale delay-1">
-        <div class="text-3xl mb-4 kit-icon">🎀</div>
+        <div class="text-3xl mb-4 kit-icon">ðŸŽ€</div>
         <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Girl&rsquo;s Dignity Kit</h3>
         <p class="text-sm text-slate-500 leading-relaxed flex-1 mb-4">Sanitary pads, personal hygiene soap, and educational menstrual health guidebooks.</p>
         <button onclick="openDonateModal()" class="btn-ripple w-full bg-hfi-red hover:bg-red-700 text-white font-body font-bold text-[11px] uppercase tracking-[0.16em] py-3 transition">Sponsor Kit</button>
@@ -1104,7 +1122,7 @@
 
       <!-- Kidmas Xperience Fund -->
       <div class="card-lift bg-white border-2 border-hfi-yellow p-6 flex flex-col reveal-scale delay-3">
-        <div class="text-3xl mb-4 kit-icon">🎄</div>
+        <div class="text-3xl mb-4 kit-icon">ðŸŽ„</div>
         <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Kidmas Xperience Fund</h3>
         <p class="text-sm text-slate-500 leading-relaxed flex-1 mb-4">Covers NHIS card registration/renewal, health screening supplies, and festive meals.</p>
         <button onclick="openDonateModal()" class="btn-ripple w-full bg-hfi-yellow hover:bg-yellow-500 text-slate-950 font-body font-bold text-[11px] uppercase tracking-[0.16em] py-3 transition">Sponsor Outreach</button>
@@ -1115,7 +1133,7 @@
   <!-- 9. GLOBAL & LOCAL PARTNERSHIPS CTA -->
   <section id="collaborate" class="relative bg-slate-950 overflow-hidden">
     <div class="absolute inset-0">
-      <img loading="lazy" src="hfi-images/post8.jpg" alt="Partnership collaboration" class="w-full h-full object-cover opacity-25"/>
+      <img loading="lazy" decoding="async" src="hfi-images/post8.webp" alt="Partnership collaboration" class="w-full h-full object-cover opacity-25"/>
     </div>
     <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-24 sm:py-32 text-center">
       <p class="section-label text-hfi-yellow mb-4 reveal">Global &amp; Local Partnerships</p>
@@ -1205,7 +1223,7 @@
         <!-- Brand -->
         <div class="col-span-2 md:col-span-3 lg:col-span-1">
           <div class="flex items-center gap-3 mb-4">
-            <img loading="lazy" src="hfi-images/logo.jpg" alt="HFI Logo" class="w-12 h-12 rounded-full object-cover"/>
+            <img loading="lazy" decoding="async" src="hfi-images/logo.jpg" alt="HFI Logo" class="w-12 h-12 rounded-full object-cover"/>
             <div>
               <span class="block font-display font-black text-base text-slate-900">Healthy Future</span>
               <span class="block font-body font-bold text-[9px] tracking-[0.24em] text-hfi-blue uppercase">Initiative Ghana</span>
