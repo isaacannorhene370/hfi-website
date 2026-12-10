@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NHIS Renewal Campaign | HFI Ghana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { display: ['Ubuntu','sans-serif'], body: ['Ubuntu','sans-serif'] }, colors: { 'hfi-red':'#E63946','hfi-yellow':'#F4B400','hfi-blue':'#1D63B8','hfi-green':'#1E9E5A' } } } };
+  </script>
+  <style>
+    body { font-family: 'Ubuntu', sans-serif; }
+    .section-label { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; }
+    .reveal { opacity: 0; transform: translateY(25px); transition: opacity 1s ease, transform 1s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .15s; }
+    .nav-link { position: relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:2px; background:#F4B400; transition:width .3s; }
+    .nav-link:hover::after { width:100%; }
+  </style>
+</head>
+<body class="bg-white antialiased">
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img loading="lazy" src="hfi-images/logo.jpg" alt="HFI Logo" class="w-10 h-10 rounded-full object-cover"/>
+        <div class="hidden sm:block">
+          <p class="font-bold text-slate-900 text-sm leading-tight">Healthy Future</p>
+          <p class="font-bold text-hfi-blue text-[10px] uppercase tracking-[0.2em]">Initiative Ghana</p>
+        </div>
+      </a>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hidden sm:block text-slate-600 hover:text-slate-900 text-xs font-bold uppercase tracking-[0.14em] nav-link">Home</a>
+        <a href="index.html#all-programs" class="hidden sm:block text-slate-600 hover:text-slate-900 text-xs font-bold uppercase tracking-[0.14em] nav-link">Programs</a>
+        <a href="index.html#calendar" class="hidden sm:block text-slate-600 hover:text-slate-900 text-xs font-bold uppercase tracking-[0.14em] nav-link">Calendar</a>
+        <a href="index.html#collaborate" class="hidden sm:block text-slate-600 hover:text-slate-900 text-xs font-bold uppercase tracking-[0.14em] nav-link">Partner</a>
+        <a href="index.html#sponsor" class="bg-hfi-red hover:bg-red-700 text-white font-bold text-[10px] uppercase tracking-[0.16em] px-5 py-2.5 transition rounded">Donate / MoMo</a>
+      </div>
+    </div>
+    <div class="h-0.5 bg-gradient-to-r from-hfi-red via-hfi-yellow to-hfi-green"></div>
+  </nav>
+  <div class="h-16"></div>
+
+  <section class="bg-slate-950 py-14 sm:py-20">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <a href="index.html#calendar" class="inline-flex items-center gap-2 text-slate-400 hover:text-white text-xs font-bold uppercase tracking-[0.14em] mb-6 transition">&larr; Back to Calendar</a>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="px-3 py-1.5 bg-hfi-blue text-white text-[10px] font-black uppercase tracking-[0.16em] rounded-full">Upcoming</span>
+        <span class="text-slate-500 text-[10px] font-bold uppercase tracking-[0.14em]">November 2026</span>
+      </div>
+      <h1 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight mb-3">NHIS Renewal Campaign</h1>
+      <p class="text-slate-400 text-sm">November 2026 &bull; All Branch Cities &bull; 500+ Families</p>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-20 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2 space-y-5 reveal">
+        <span class="section-label text-hfi-blue">Overview</span>
+        <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">About This Program</h2>
+        <div class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
+          <p class="text-slate-700 font-medium text-base sm:text-lg leading-relaxed">The NHIS Renewal Campaign will provide community-wide National Health Insurance Scheme registration and renewal support for families in underserved areas across all three branch cities.</p>
+          <p>Health insurance coverage is a critical barrier to healthcare access for many Ghanaian families. This campaign brings <strong>NHIS registration and renewal services</strong> directly to communities, eliminating the need for families to travel to distant offices.</p>
+          <p>HFI volunteers will assist with paperwork, biometric registration, and premium payments for eligible families, ensuring <strong>continuous health coverage</strong> for children and their households.</p>
+          <p>The campaign pairs insurance support with <strong>health education sessions</strong>, helping families understand their benefits and how to access quality healthcare when needed.</p>
+        </div>
+      </div>
+      <div class="reveal delay-1">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 sticky top-24">
+          <span class="section-label text-hfi-blue block mb-4">Quick Facts</span>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+              <span class="text-xs text-slate-500 uppercase tracking-wider">Scheduled</span>
+              <span class="text-sm font-bold text-slate-900">November 2026</span>
+            </div>
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+              <span class="text-xs text-slate-500 uppercase tracking-wider">Target</span>
+              <span class="text-sm font-bold text-hfi-blue">500+ Families</span>
+            </div>
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+              <span class="text-xs text-slate-500 uppercase tracking-wider">Services</span>
+              <span class="text-sm font-bold text-slate-900">Registration + Renewal</span>
+            </div>
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+              <span class="text-xs text-slate-500 uppercase tracking-wider">Coverage</span>
+              <span class="text-sm font-bold text-slate-900">All 3 Branch Cities</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-slate-500 uppercase tracking-wider">Status</span>
+              <span class="px-2.5 py-1 bg-hfi-blue/10 text-hfi-blue text-[10px] font-bold uppercase rounded-full">Planning Phase</span>
+            </div>
+          </div>
+          <div class="mt-6 space-y-3">
+            <a href="index.html#collaborate" class="block w-full bg-hfi-blue hover:bg-blue-700 text-white font-bold text-[11px] uppercase tracking-[0.16em] py-3 text-center transition rounded">Partner With Us</a>
+            <a href="index.html#calendar" class="block w-full border-2 border-slate-300 hover:border-slate-900 text-slate-700 font-bold text-[11px] uppercase tracking-[0.16em] py-3 text-center transition rounded">Back to Calendar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-slate-950 text-slate-400 pt-12 pb-6">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <p class="text-xs text-slate-600">&copy; 2026 Healthy Future Initiative Ghana. All rights reserved.</p>
+        <p class="text-xs text-slate-600">Fit From Scratch.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => entries.forEach(e => { e.isIntersecting ? e.target.classList.add('visible') : e.target.classList.remove('visible'); }), { threshold: 0.15 });
+    els.forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
