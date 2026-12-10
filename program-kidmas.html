@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Annual Kidmas Xperience | Healthy Future Initiative Ghana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Ubuntu', 'sans-serif'], body: ['Ubuntu', 'sans-serif'] },
+          colors: {
+            'hfi-red': '#E63946', 'hfi-yellow': '#F4B400',
+            'hfi-blue': '#1D63B8', 'hfi-green': '#1E9E5A',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Ubuntu', sans-serif; }
+    .section-label { font-family: 'Ubuntu', sans-serif; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 1s ease, transform 1s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 1s ease, transform 1s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .reveal-scale { opacity: 0; transform: scale(0.95); transition: opacity 1s ease, transform 1s ease; }
+    .reveal-scale.visible { opacity: 1; transform: scale(1); }
+    .reveal-letters { opacity: 0; letter-spacing: 0.3em; transition: opacity 1.2s ease, letter-spacing 1.2s ease; }
+    .reveal-letters.visible { opacity: 1; letter-spacing: normal; }
+    .delay-1 { transition-delay: 0.15s; } .delay-2 { transition-delay: 0.3s; }
+    .delay-3 { transition-delay: 0.45s; } .delay-4 { transition-delay: 0.6s; }
+    .card-lift { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+    .editorial-card { position: relative; }
+    .editorial-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, #E63946, #F4B400, #1D63B8, #1E9E5A); transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease; }
+    .editorial-card:hover::after { transform: scaleX(1); }
+    .parallax-img { will-change: transform; }
+    .btn-ripple { position: relative; overflow: hidden; }
+    .btn-ripple::after { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; background: rgba(255,255,255,0.3); border-radius: 50%; transform: translate(-50%,-50%); transition: width 0.6s, height 0.6s; }
+    .btn-ripple:active::after { width: 300px; height: 300px; }
+    .gallery-item { overflow: hidden; border-radius: 8px; }
+    .gallery-item img { transition: transform 0.7s ease, opacity 0.4s ease; }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #F4B400; transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+    .hero-text-shadow { text-shadow: 0 2px 20px rgba(0,0,0,0.5); }
+    @keyframes kenBurns { 0% { transform: scale(1); } 100% { transform: scale(1.08); } }
+    .ken-burns { animation: kenBurns 20s ease-in-out infinite alternate; }
+    @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 5px rgba(244,180,0,0.4); } 50% { box-shadow: 0 0 20px rgba(244,180,0,0.8); } }
+    .animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-white antialiased">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between">
+      <a href="hfi-website.html" class="flex items-center gap-3">
+        <img src="hfi-images/logo.jpg" alt="HFI Logo" class="w-10 h-10 rounded-full object-cover"/>
+        <div class="hidden sm:block">
+          <p class="font-display font-bold text-slate-900 text-sm leading-tight">Healthy Future</p>
+          <p class="font-display font-bold text-hfi-blue text-[10px] uppercase tracking-[0.2em]">Initiative Ghana</p>
+        </div>
+      </a>
+      <div class="flex items-center gap-4">
+        <a href="hfi-website.html" class="hidden sm:block text-slate-600 hover:text-slate-900 text-xs font-bold uppercase tracking-[0.14em] nav-link">Home</a>
+        <a href="hfi-website.html#all-programs" class="hidden sm:block text-slate-600 hover:text-slate-900 text-xs font-bold uppercase tracking-[0.14em] nav-link">Programs</a>
+        <a href="hfi-website.html#calendar" class="hidden sm:block text-slate-600 hover:text-slate-900 text-xs font-bold uppercase tracking-[0.14em] nav-link">Calendar</a>
+        <a href="hfi-website.html#collaborate" class="hidden sm:block text-slate-600 hover:text-slate-900 text-xs font-bold uppercase tracking-[0.14em] nav-link">Partner</a>
+        <a href="hfi-website.html#sponsor" class="btn-ripple bg-hfi-red hover:bg-red-700 text-white font-bold text-[10px] uppercase tracking-[0.16em] px-5 py-2.5 transition">Donate / MoMo</a>
+      </div>
+    </div>
+    <div class="h-0.5 bg-gradient-to-r from-hfi-red via-hfi-yellow to-hfi-green"></div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative h-[70vh] min-h-[500px] overflow-hidden mt-16">
+    <img src="hfi-images/featured-outreach.jpg" alt="Annual Kidmas Xperience" class="absolute inset-0 w-full h-full object-cover ken-burns"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent"></div>
+    <div class="relative h-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col justify-end pb-16">
+      <div class="max-w-3xl">
+        <span class="section-label text-hfi-yellow block mb-3 hero-text-shadow">Annual Flagship Outreach</span>
+        <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight mb-4 hero-text-shadow">Annual Kidmas Xperience</h1>
+        <p class="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed hero-text-shadow">Our signature December community outreach combining festive joy with free pediatric health screenings, NHIS card renewals, nutritious meals, and hygiene gift packs for underserved children.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-3">
+      <div class="flex items-center gap-2 text-xs text-slate-500">
+        <a href="hfi-website.html" class="hover:text-hfi-blue transition">Home</a>
+        <span>/</span>
+        <a href="hfi-website.html#all-programs" class="hover:text-hfi-blue transition">Programs</a>
+        <span>/</span>
+        <span class="text-slate-900 font-bold">Annual Kidmas Xperience</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="py-16 sm:py-24 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2 space-y-6 reveal">
+        <span class="section-label text-hfi-red">Program Overview</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">What is the Kidmas Xperience?</h2>
+        <div class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
+          <p>The <strong>Kidmas Xperience</strong> is HFI&rsquo;s flagship annual outreach held every December across Kumasi, Accra, and Takoradi. Born from the belief that every child deserves a healthy Christmas, this program combines festive celebration with essential healthcare delivery.</p>
+          <p>Each event features free pediatric health screenings, National Health Insurance Scheme (NHIS) card registrations and renewals, nutritious festive meals, and comprehensive hygiene gift packs distributed to children from underserved communities.</p>
+          <p>In 2025, our inaugural Kidmas Xperience reached over <strong>200 children</strong> in Kumasi alone. For 2026, we&rsquo;re expanding to reach <strong>500+ children</strong> across all three branch cities.</p>
+        </div>
+      </div>
+      <div class="reveal delay-1">
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-6 sticky top-24">
+          <span class="section-label text-hfi-blue block mb-4">Quick Facts</span>
+          <div class="space-y-4">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+              <span class="text-xs text-slate-500 uppercase tracking-wider">Frequency</span>
+              <span class="text-sm font-bold text-slate-900">Annual (December)</span>
+            </div>
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+              <span class="text-xs text-slate-500 uppercase tracking-wider">Locations</span>
+              <span class="text-sm font-bold text-slate-900">3 Cities</span>
+            </div>
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+              <span class="text-xs text-slate-500 uppercase tracking-wider">Children Reached</span>
+              <span class="text-sm font-bold text-hfi-green">200+ (2025)</span>
+            </div>
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+              <span class="text-xs text-slate-500 uppercase tracking-wider">2026 Goal</span>
+              <span class="text-sm font-bold text-hfi-yellow">500+ Children</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-slate-500 uppercase tracking-wider">Status</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-hfi-blue/10 text-hfi-blue text-[10px] font-bold uppercase rounded">
+                <span class="w-1.5 h-1.5 rounded-full bg-hfi-blue animate-pulse"></span> Registration Open
+              </span>
+            </div>
+          </div>
+          <div class="mt-6 space-y-3">
+            <a href="#collaborate" class="btn-ripple block w-full bg-hfi-yellow hover:bg-yellow-500 text-slate-950 font-bold text-[11px] uppercase tracking-[0.16em] py-3 text-center transition">Sponsor This Program</a>
+            <a href="hfi-website.html#sponsor" class="block w-full border-2 border-slate-300 hover:border-slate-900 text-slate-700 font-bold text-[11px] uppercase tracking-[0.16em] py-3 text-center transition">View Sponsor Kits</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="bg-slate-50 py-16 sm:py-24">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="mb-10 reveal">
+        <span class="section-label text-hfi-yellow mb-3">Gallery</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">Moments From The Field</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="gallery-item aspect-square reveal-scale"><img src="hfi-images/featured-outreach.jpg" alt="Kidmas outreach" class="w-full h-full object-cover"/></div>
+        <div class="gallery-item aspect-square reveal-scale delay-1"><img src="hfi-images/program-outreach.png" alt="Kidmas graphic" class="w-full h-full object-cover"/></div>
+        <div class="gallery-item aspect-square reveal-scale delay-2"><img src="hfi-images/post2.jpg" alt="Kidmas event" class="w-full h-full object-cover"/></div>
+        <div class="gallery-item aspect-square reveal-scale delay-3"><img src="hfi-images/post1.jpg" alt="Community outreach" class="w-full h-full object-cover"/></div>
+        <div class="gallery-item aspect-square reveal-scale delay-4"><img src="hfi-images/post6.jpg" alt="Health screening" class="w-full h-full object-cover"/></div>
+        <div class="gallery-item aspect-square reveal-scale delay-5"><img src="hfi-images/post8.jpg" alt="Team activity" class="w-full h-full object-cover"/></div>
+        <div class="gallery-item aspect-square reveal-scale"><img src="hfi-images/post9.jpg" alt="Handwashing" class="w-full h-full object-cover"/></div>
+        <div class="gallery-item aspect-square reveal-scale delay-1"><img src="hfi-images/post12.jpg" alt="Screening day" class="w-full h-full object-cover"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO SECTION -->
+  <section class="py-16 sm:py-24 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+    <div class="mb-10 reveal">
+      <span class="section-label text-hfi-red mb-3">Watch</span>
+      <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">See The Impact</h2>
+    </div>
+    <div class="relative rounded-lg overflow-hidden border border-slate-200 shadow-xl reveal-scale">
+      <video controls class="w-full max-h-[500px] object-cover" poster="hfi-images/featured-outreach.jpg">
+        <source src="hfi-images/hero-video.mp4" type="video/mp4"/>
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <!-- PROGRAM IMPACT -->
+  <section class="bg-slate-950 py-16 sm:py-24">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+        <div class="reveal">
+          <span class="font-display font-black text-4xl sm:text-5xl text-hfi-yellow block mb-2">200+</span>
+          <p class="text-slate-400 text-xs uppercase tracking-[0.14em]">Children Reached (2025)</p>
+        </div>
+        <div class="reveal delay-1">
+          <span class="font-display font-black text-4xl sm:text-5xl text-hfi-green block mb-2">3</span>
+          <p class="text-slate-400 text-xs uppercase tracking-[0.14em]">Cities Covered</p>
+        </div>
+        <div class="reveal delay-2">
+          <span class="font-display font-black text-4xl sm:text-5xl text-hfi-blue block mb-2">100%</span>
+          <p class="text-slate-400 text-xs uppercase tracking-[0.14em]">Free Services</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED PROGRAMS -->
+  <section class="py-16 sm:py-24 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+    <div class="mb-10 reveal">
+      <span class="section-label text-hfi-blue mb-3">Explore More</span>
+      <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">Related Programs</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <a href="program-wash.html" class="group editorial-card card-lift relative overflow-hidden bg-slate-900 min-h-[280px] flex flex-col justify-end reveal-scale">
+        <img src="hfi-images/program-wash.jpg" alt="Handwashing Education" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+        <div class="relative z-10 p-6">
+          <span class="section-label text-hfi-green block mb-2">WASH</span>
+          <h3 class="font-display font-black text-xl text-white mb-1">Global Handwashing Education</h3>
+          <span class="text-white/70 text-xs font-bold uppercase tracking-[0.14em]">View Program &rarr;</span>
+        </div>
+      </a>
+      <a href="program-hygiene.html" class="group editorial-card card-lift relative overflow-hidden bg-slate-900 min-h-[280px] flex flex-col justify-end reveal-scale delay-1">
+        <img src="hfi-images/program-hygiene.jpg" alt="Oral Hygiene" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+        <div class="relative z-10 p-6">
+          <span class="section-label text-hfi-red block mb-2">Hygiene</span>
+          <h3 class="font-display font-black text-xl text-white mb-1">Oral &amp; Personal Hygiene</h3>
+          <span class="text-white/70 text-xs font-bold uppercase tracking-[0.14em]">View Program &rarr;</span>
+        </div>
+      </a>
+      <a href="program-screening.html" class="group editorial-card card-lift relative overflow-hidden bg-slate-900 min-h-[280px] flex flex-col justify-end reveal-scale delay-2">
+        <img src="hfi-images/program-screening.webp" alt="Health Screenings" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+        <div class="relative z-10 p-6">
+          <span class="section-label text-hfi-blue block mb-2">Screening</span>
+          <h3 class="font-display font-black text-xl text-white mb-1">Community Health Screenings</h3>
+          <span class="text-white/70 text-xs font-bold uppercase tracking-[0.14em]">View Program &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 pt-16 pb-8">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <img src="hfi-images/logo.jpg" alt="HFI Logo" class="w-14 h-14 rounded-full object-cover mb-4"/>
+          <p class="font-display font-bold text-white text-sm mb-2">Healthy Future Initiative Ghana</p>
+          <p class="text-xs text-slate-500 leading-relaxed">Promoting preventive healthcare and hygiene among basic school children across Ghana. <em class="text-hfi-yellow">Fit From Scratch.</em></p>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-xs uppercase tracking-[0.16em] mb-4 pb-2 border-b border-hfi-yellow/40">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="hfi-website.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="hfi-website.html#all-programs" class="hover:text-white transition">Programs</a></li>
+            <li><a href="hfi-website.html#calendar" class="hover:text-white transition">Calendar</a></li>
+            <li><a href="hfi-website.html#sponsor" class="hover:text-white transition">Sponsor Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-xs uppercase tracking-[0.16em] mb-4 pb-2 border-b border-hfi-blue/40">Connect</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://www.instagram.com/healthyfuture_initiativegh/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram</a></li>
+            <li><a href="mailto:healthyfuturenitiative25@gmail.com" class="hover:text-white transition">Email</a></li>
+            <li><a href="https://wa.me/233505979797" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">WhatsApp</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-xs uppercase tracking-[0.16em] mb-4 pb-2 border-b border-hfi-green/40">Headquarters</h4>
+          <p class="text-sm leading-relaxed">Meduma New Estate<br/>Kumasi, Ashanti Region<br/>Ghana</p>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <p class="text-xs text-slate-600">&copy; 2026 Healthy Future Initiative Ghana. All rights reserved.</p>
+        <p class="text-xs text-slate-600">Fit From Scratch.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-letters');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+        else entry.target.classList.remove('visible');
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Parallax
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.parallax-img').forEach(img => {
+        const rect = img.getBoundingClientRect();
+        const offset = rect.top * 0.3;
+        img.style.transform = `translateY(${offset}px)`;
+      });
+    });
+  </script>
+</body>
+</html>
