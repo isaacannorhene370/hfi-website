@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
@@ -26,7 +26,10 @@
     .editorial-card { position: relative; }
     .editorial-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, #E63946, #F4B400, #1D63B8, #1E9E5A); transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease; }
     .editorial-card:hover::after { transform: scaleX(1); }
-    .parallax-img { will-change: transform; }
+    .parallax-img { transform: translateY(0) scale(1.15); }
+    @media (prefers-reduced-motion: reduce) {
+      .ken-burns { animation: none !important; }
+    }
     .btn-ripple { position: relative; overflow: hidden; }
     .btn-ripple::after { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; background: rgba(255,255,255,0.3); border-radius: 50%; transform: translate(-50%,-50%); transition: width 0.6s, height 0.6s; }
     .btn-ripple:active::after { width: 300px; height: 300px; }
@@ -46,7 +49,7 @@
 <body class="bg-white antialiased">
 
   <!-- NAVBAR -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 border-b border-slate-200">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between">
       <a href="hfi-website.html" class="flex items-center gap-3">
         <img loading="lazy" decoding="async" src="hfi-images/logo.jpg" alt="HFI Logo" class="w-10 h-10 rounded-full object-cover"/>
@@ -279,14 +282,21 @@
     }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
     revealElements.forEach(el => revealObserver.observe(el));
 
-    // Parallax
+    // Parallax (rAF-throttled, viewport-culled)
+    const parallaxImgs = [...document.querySelectorAll('.parallax-img')];
+    let pTick = false;
+    function updateParallax() {
+      pTick = false;
+      for (const img of parallaxImgs) {
+        const rect = img.parentElement.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > innerHeight + 200) continue;
+        img.style.transform = `translateY(${rect.top * 0.3}px) scale(1.15)`;
+      }
+    }
     window.addEventListener('scroll', () => {
-      document.querySelectorAll('.parallax-img').forEach(img => {
-        const rect = img.getBoundingClientRect();
-        const offset = rect.top * 0.3;
-        img.style.transform = `translateY(${offset}px)`;
-      });
-    });
+      if (!pTick) { pTick = true; requestAnimationFrame(updateParallax); }
+    }, { passive: true });
+    updateParallax();
   </script>
 </body>
 </html>

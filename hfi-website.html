@@ -55,11 +55,9 @@
     .dark .text-slate-300 { color: #cbd5e1; }
     .dark .text-slate-200 { color: #e2e8f0; }
 
-    /* Performance: skip rendering off-screen sections */
-    #calendar, #story, #all-programs, #founder, #impact, #blog, #sponsor, #collaborate {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 800px;
-    }
+    /* NOTE: content-visibility removed — size mismatches (800px estimate vs
+       585–2162px real) made the page height change mid-scroll, which caused
+       scroll anchoring to fight the user's scroll (stuck/jumpy scrolling). */
 
     /* ===== WOODIN-STYLE PREMIUM ANIMATIONS ===== */
 
@@ -344,11 +342,6 @@
       opacity: 1;
     }
 
-    /* ===== SMOOTH SECTION TRANSITIONS ===== */
-    section {
-      will-change: transform;
-    }
-
     /* ===== KIT CARD ICON BOUNCE ===== */
     @keyframes bounceIn {
       0% { transform: scale(0.3); opacity: 0; }
@@ -391,8 +384,11 @@
 
     /* ===== PARALLAX CONTAINER ===== */
     .parallax-img {
+      transform: scale(1.15);
       will-change: transform;
-      transition: transform 0.1s linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ken-burns { animation: none !important; }
     }
   </style>
 </head>
@@ -415,7 +411,7 @@
   </div>
 
   <!-- STICKY NAVIGATION -->
-  <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-800 transition-colors">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
 
       <!-- Logo -->
@@ -1578,25 +1574,47 @@
     }, { threshold: 0.5 });
     statNumbers.forEach(el => counterObserver.observe(el));
 
-    // ===== SCROLL PROGRESS BAR =====
+    // ===== SCROLL PROGRESS BAR + PARALLAX (single rAF-throttled handler) =====
     const progressBar = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
+    const parallaxElements = [...document.querySelectorAll('.parallax-img')];
+    let scrollTicking = false;
+    function updateScrollEffects() {
+      scrollTicking = false;
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollTop / docHeight) * 100;
-      progressBar.style.width = scrollPercent + '%';
-    }, { passive: true });
-
-    // ===== PARALLAX EFFECT =====
-    const parallaxElements = document.querySelectorAll('.parallax-img');
-    window.addEventListener('scroll', () => {
-      parallaxElements.forEach(el => {
-        const rect = el.parentElement.getBoundingClientRect();
-        const speed = 0.3;
-        const yPos = (rect.top * speed);
+      if (progressBar && docHeight > 0) {
+        progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+      }
+      // Parallax only for elements near/inside the viewport
+      for (const el of parallaxElements) {
+        const parent = el.parentElement;
+        const rect = parent.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > window.innerHeight + 200) continue;
+        const yPos = rect.top * 0.3;
         el.style.transform = `translateY(${yPos}px) scale(1.15)`;
-      });
+      }
+    }
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
     }, { passive: true });
+    updateScrollEffects();
+
+    // ===== PAUSE HERO VIDEO WHEN SCROLLED OUT OF VIEW =====
+    const heroVideo = document.querySelector('video');
+    if (heroVideo) {
+      new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (heroVideo.paused) heroVideo.play().catch(() => {});
+          } else {
+            heroVideo.pause();
+          }
+        });
+      }, { threshold: 0.05 }).observe(heroVideo);
+    }
 
     // ===== NAV LINK SMOOTH SCROLL WITH OFFSET =====
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
