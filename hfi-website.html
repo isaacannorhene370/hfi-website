@@ -582,7 +582,7 @@
       </div>
 
       <!-- ===== CURRENT PROGRAMS ===== -->
-      <div class="mb-14">
+      <div class="mb-14" id="sec-current">
         <div class="flex items-center gap-4 mb-6 reveal">
           <span class="flex items-center gap-2 px-4 py-2 bg-hfi-green text-white text-[11px] font-black uppercase tracking-[0.16em] rounded-full">
             <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> Live Now
@@ -591,14 +591,15 @@
           <span class="text-[11px] font-body font-bold uppercase tracking-[0.14em] text-hfi-green/70 hidden sm:block">Current Programs</span>
         </div>
 
-        <a href="overview-health-clubs.html" class="group block bg-hfi-green rounded-xl p-6 sm:p-8 card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-green/40 relative overflow-hidden">
+        <div id="grid-current" class="grid grid-cols-1 gap-4 sm:gap-5">
+        <a href="overview-health-clubs.html" data-start="2026-01-01" data-end="2026-12-31" data-ongoing="1" class="group block bg-hfi-green rounded-xl p-6 sm:p-8 card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-green/40 relative overflow-hidden">
           <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -mr-16 -mt-16"></div>
           <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full -ml-12 -mb-12"></div>
           <div class="relative">
           <div class="flex flex-col sm:flex-row sm:items-center gap-4">
             <div class="flex-1">
               <div class="flex items-center gap-3 mb-3">
-                <span class="px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-white/30">2026 — Ongoing</span>
+                <span data-status class="px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded-full border border-white/30">2026 — Ongoing</span>
                 <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
               </div>
               <h3 class="font-display font-black text-xl sm:text-2xl text-white mb-2 group-hover:text-white/90 transition">School Health Clubs Program</h3>
@@ -617,19 +618,20 @@
           </div>
           </div>
         </a>
+        </div>
       </div>
 
       <!-- ===== UPCOMING PROGRAMS ===== -->
-      <div class="mb-14">
+      <div class="mb-14" id="sec-upcoming">
         <div class="flex items-center gap-4 mb-6 reveal">
           <span class="px-4 py-2 bg-hfi-blue text-white text-[11px] font-black uppercase tracking-[0.16em] rounded-full">Upcoming</span>
           <div class="flex-1 h-px bg-hfi-blue/20"></div>
           <span class="text-[11px] font-body font-bold uppercase tracking-[0.14em] text-hfi-blue/70 hidden sm:block">Next In Line</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+        <div id="grid-upcoming" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           <!-- Back-to-School WASH Drive — Sep 2026 -->
-          <a href="overview-wash-drive.html" class="group bg-hfi-blue rounded-xl overflow-hidden card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-blue/40 flex flex-col relative">
+          <a href="overview-wash-drive.html" data-start="2026-09-01" class="group bg-hfi-blue rounded-xl overflow-hidden card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-blue/40 flex flex-col relative">
             <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-12 -mt-12"></div>
             <div class="bg-white/15 px-6 py-5 border-b border-white/20">
               <div class="flex items-baseline gap-2">
@@ -641,7 +643,7 @@
               </div>
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60 mb-2">Planned</span>
+              <span data-status class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60 mb-2">Planned</span>
               <h3 class="font-display font-black text-lg text-white mb-2 leading-snug">Back-to-School WASH Drive</h3>
               <p class="text-white/80 text-sm leading-relaxed flex-1 mb-4">Handwashing stations and hygiene kits to 20 new basic schools at the start of the academic year.</p>
               <div class="flex items-center justify-between pt-4 border-t border-white/20">
@@ -652,7 +654,7 @@
           </a>
 
           <!-- NHIS Renewal Campaign — Nov 2026 -->
-          <a href="overview-nhis.html" class="group bg-hfi-blue rounded-xl overflow-hidden card-lift reveal delay-1 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-blue/40 flex flex-col relative">
+          <a href="overview-nhis.html" data-start="2026-11-15" class="group bg-hfi-blue rounded-xl overflow-hidden card-lift reveal delay-1 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-blue/40 flex flex-col relative">
             <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-12 -mt-12"></div>
             <div class="bg-white/15 px-6 py-5 border-b border-white/20">
               <div class="flex items-baseline gap-2">
@@ -664,7 +666,7 @@
               </div>
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60 mb-2">Planned</span>
+              <span data-status class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60 mb-2">Planned</span>
               <h3 class="font-display font-black text-lg text-white mb-2 leading-snug">NHIS Renewal Campaign</h3>
               <p class="text-white/80 text-sm leading-relaxed flex-1 mb-4">Community-wide National Health Insurance Scheme registration and renewal support for families.</p>
               <div class="flex items-center justify-between pt-4 border-t border-white/20">
@@ -675,7 +677,7 @@
           </a>
 
           <!-- Kidmas Xperience 2026 — 19 Dec 2026 -->
-          <a href="overview-kidmas-2026.html" class="group bg-hfi-yellow rounded-xl overflow-hidden card-lift reveal delay-2 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-yellow/50 flex flex-col relative">
+          <a href="overview-kidmas-2026.html" data-start="2026-12-19" class="group bg-hfi-yellow rounded-xl overflow-hidden card-lift reveal delay-2 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-yellow/50 flex flex-col relative">
             <div class="absolute top-0 right-0 w-32 h-32 bg-white/15 rounded-full -mr-12 -mt-12"></div>
             <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full -ml-10 -mb-10"></div>
             <div class="bg-slate-950/15 px-6 py-5 border-b border-slate-950/20 relative">
@@ -688,7 +690,7 @@
               </div>
             </div>
             <div class="p-6 flex flex-col flex-1 relative">
-              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-950/60 mb-2">Registration Open</span>
+              <span data-status class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-950/60 mb-2">Registration Open</span>
               <h3 class="font-display font-black text-lg text-slate-950 mb-2 leading-snug">Kidmas Xperience 2026</h3>
               <p class="text-slate-800 text-sm leading-relaxed flex-1 mb-4">Our biggest outreach yet&mdash;3 cities, free screenings, NHIS renewals, festive meals, and hygiene packs for 500+ children.</p>
               <div class="flex items-center justify-between pt-4 border-t border-slate-950/20">
@@ -698,19 +700,24 @@
             </div>
           </a>
         </div>
+        <div id="cal-upcoming-empty" class="hidden bg-white dark:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl px-6 py-10 text-center">
+          <p class="font-display font-black text-lg text-slate-900 dark:text-white mb-2">No upcoming programs right now</p>
+          <p class="text-slate-500 dark:text-slate-400 text-sm">New outreach dates are announced as they&rsquo;re confirmed &mdash; follow us on
+            <a href="https://www.instagram.com/healthyfuture_initiativegh/" target="_blank" rel="noopener noreferrer" class="text-hfi-blue font-bold hover:underline">Instagram</a> to be the first to know.</p>
+        </div>
       </div>
 
       <!-- ===== PAST PROGRAMS ===== -->
-      <div>
+      <div id="sec-past">
         <div class="flex items-center gap-4 mb-6 reveal">
           <span class="px-4 py-2 bg-hfi-magenta text-white text-[11px] font-black uppercase tracking-[0.16em] rounded-full">Completed</span>
           <div class="flex-1 h-px bg-hfi-magenta/20"></div>
           <span class="text-[11px] font-body font-bold uppercase tracking-[0.14em] text-hfi-magenta/70 hidden sm:block">Past Programs</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+        <div id="grid-past" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           <!-- Menstrual Hygiene Day — May 2026 -->
-          <a href="overview-menstrual.html" class="group bg-hfi-magenta rounded-xl overflow-hidden card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/40 flex flex-col relative">
+          <a href="overview-menstrual.html" data-start="2026-05-28" class="group bg-hfi-magenta rounded-xl overflow-hidden card-lift reveal transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/40 flex flex-col relative">
             <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-12 -mt-12"></div>
             <div class="bg-white/15 px-6 py-5 border-b border-white/20">
               <div class="flex items-baseline gap-2">
@@ -733,7 +740,7 @@
           </a>
 
           <!-- World Oral Hygiene Day — Mar 2026 -->
-          <a href="overview-oral-hygiene.html" class="group bg-hfi-magenta rounded-xl overflow-hidden card-lift reveal delay-1 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/40 flex flex-col relative">
+          <a href="overview-oral-hygiene.html" data-start="2026-03-20" class="group bg-hfi-magenta rounded-xl overflow-hidden card-lift reveal delay-1 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/40 flex flex-col relative">
             <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-12 -mt-12"></div>
             <div class="bg-white/15 px-6 py-5 border-b border-white/20">
               <div class="flex items-baseline gap-2">
@@ -756,7 +763,7 @@
           </a>
 
           <!-- Kidmas Xperience 2025 — Dec 2025 -->
-          <a href="overview-kidmas-2025.html" class="group bg-hfi-magenta rounded-xl overflow-hidden card-lift reveal delay-2 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/40 flex flex-col relative">
+          <a href="overview-kidmas-2025.html" data-start="2025-12-20" class="group bg-hfi-magenta rounded-xl overflow-hidden card-lift reveal delay-2 transition-all duration-300 hover:shadow-2xl hover:shadow-hfi-magenta/40 flex flex-col relative">
             <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-12 -mt-12"></div>
             <div class="bg-white/15 px-6 py-5 border-b border-white/20">
               <div class="flex items-baseline gap-2">
@@ -1463,6 +1470,124 @@
         }
       });
     });
+  </script>
+  <!-- ===== AUTO-UPDATING PROGRAM CALENDAR ===== -->
+  <script>
+  (function () {
+    const gridCurrent = document.getElementById('grid-current');
+    if (!gridCurrent) return;
+    const secCurrent = document.getElementById('sec-current');
+    const secUpcoming = document.getElementById('sec-upcoming');
+    const secPast = document.getElementById('sec-past');
+    const gridUpcoming = document.getElementById('grid-upcoming');
+    const gridPast = document.getElementById('grid-past');
+    const emptyUpcoming = document.getElementById('cal-upcoming-empty');
+
+    const cards = Array.from(document.querySelectorAll('#calendar a[data-start]'));
+    if (!cards.length) return;
+
+    /* ---- date helpers (local time, no timezone drift) ---- */
+    const parseDate = s => { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const dayDiff = (a, b) => Math.round((b - a) / 86400000);
+
+    /* ---- color themes ---- */
+    const THEMES = {
+      green:   { bg: 'bg-hfi-green',   hover: 'hover:shadow-hfi-green/40' },
+      blue:    { bg: 'bg-hfi-blue',    hover: 'hover:shadow-hfi-blue/40' },
+      magenta: { bg: 'bg-hfi-magenta', hover: 'hover:shadow-hfi-magenta/40' },
+      gold:    { bg: 'bg-hfi-yellow',  hover: 'hover:shadow-hfi-yellow/50' }
+    };
+    /* gold card uses dark text on light bg — when it becomes Completed it must flip to white-on-magenta */
+    const GOLD_TO_MAGENTA = {
+      'bg-slate-950/15': 'bg-white/15',
+      'border-slate-950/20': 'border-white/20',
+      'text-slate-950/70': 'text-white/70',
+      'text-slate-950/60': 'text-white/60',
+      'text-slate-950': 'text-white',
+      'text-slate-800': 'text-white/80',
+      'bg-slate-950': 'bg-white/20',
+      'text-hfi-yellow': 'text-white'
+    };
+
+    function themeOf(card) {
+      for (const k in THEMES) if (card.classList.contains(THEMES[k].bg)) return k;
+      return 'green';
+    }
+
+    function setTheme(card, from, to) {
+      if (from === to) return;
+      const map = {};
+      map[THEMES[from].bg] = THEMES[to].bg;
+      map[THEMES[from].hover] = THEMES[to].hover;
+      if (from === 'gold' && to === 'magenta') Object.assign(map, GOLD_TO_MAGENTA);
+      const els = [card].concat(Array.from(card.querySelectorAll('*')));
+      els.forEach(el => {
+        const cls = el.className;
+        if (typeof cls !== 'string' || !cls) return;
+        el.className = cls.split(/\s+/).map(t => map[t] || t).join(' ');
+      });
+    }
+
+    function setStatus(card, text) {
+      const el = card.querySelector('[data-status]');
+      if (el && el.textContent.trim() !== text) el.textContent = text;
+    }
+
+    /* ---- classify every card by today's date ---- */
+    const buckets = { current: [], upcoming: [], past: [] };
+
+    cards.forEach(card => {
+      const start = parseDate(card.dataset.start);
+      const end = card.dataset.end ? parseDate(card.dataset.end) : start;
+      const statusEl = card.querySelector('[data-status]');
+      if (statusEl && !statusEl.dataset.orig) statusEl.dataset.orig = statusEl.textContent.trim();
+      const orig = statusEl ? statusEl.dataset.orig : '';
+      let status, label;
+
+      if (today < start) {
+        status = 'upcoming';
+        const d = dayDiff(today, start);
+        label = (orig || 'Planned') + (d > 0 ? ' \u00B7 in ' + d + (d === 1 ? ' day' : ' days') : '');
+      } else if (today <= end) {
+        status = 'current';
+        if (card.dataset.ongoing) label = orig || 'Ongoing';
+        else if (dayDiff(start, today) === 0) label = 'Happening Today';
+        else label = 'Happening Now';
+      } else {
+        status = 'past';
+        label = 'Completed';
+      }
+
+      const from = themeOf(card);
+      let to;
+      if (status === 'past') to = 'magenta';
+      else if (from === 'gold') to = 'gold'; /* Kidmas keeps gold until completed */
+      else if (status === 'current') to = 'green';
+      else to = 'blue';
+      setTheme(card, from, to);
+      setStatus(card, label);
+
+      buckets[status].push({ card: card, start: start });
+    });
+
+    /* ---- sort: upcoming soonest-first, past most-recent-first ---- */
+    buckets.upcoming.sort((a, b) => a.start - b.start);
+    buckets.past.sort((a, b) => b.start - a.start);
+    buckets.current.sort((a, b) => a.start - b.start);
+
+    /* ---- move cards into their sections ---- */
+    buckets.current.forEach(o => gridCurrent.appendChild(o.card));
+    buckets.upcoming.forEach(o => gridUpcoming.appendChild(o.card));
+    buckets.past.forEach(o => gridPast.appendChild(o.card));
+
+    /* ---- show/hide sections & empty states ---- */
+    if (secCurrent) secCurrent.style.display = buckets.current.length ? '' : 'none';
+    if (secPast) secPast.style.display = buckets.past.length ? '' : 'none';
+    if (secUpcoming) secUpcoming.style.display = buckets.upcoming.length || emptyUpcoming ? '' : 'none';
+    if (emptyUpcoming) emptyUpcoming.classList.toggle('hidden', buckets.upcoming.length > 0);
+  })();
   </script>
 </body>
 </html>
