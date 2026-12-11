@@ -1334,14 +1334,17 @@
       <div id="register-form-view">
         <p class="section-label text-hfi-green mb-2">Program Registration</p>
         <h3 id="register-title" class="font-display font-black text-2xl text-slate-900 mb-2">Register</h3>
-        <p class="text-sm text-slate-500 mb-6 leading-relaxed">Save your spot. We&rsquo;ll reach out with confirmation and program details.</p>
+        <p class="text-sm text-slate-500 mb-6 leading-relaxed">Save your spot. You&rsquo;ll instantly receive a confirmation email with the program date, venue and time for your city.</p>
 
-        <form id="register-form" action="https://formsubmit.co/healthyfuturenitiative25@gmail.com" method="POST">
+        <form id="register-form" action="https://formsubmit.app/f/ngtzvkpujm" method="POST">
           <input type="hidden" name="_subject" id="register-subject" value="New Program Registration">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_next" id="register-next" value="">
           <input type="hidden" name="Program" id="register-program" value="">
+          <input type="hidden" name="Date" id="register-date" value="">
+          <input type="hidden" name="Venue" id="register-venue" value="">
+          <input type="hidden" name="Time" id="register-time" value="">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
           <div class="space-y-4 mb-5">
@@ -1386,7 +1389,7 @@
           <svg class="w-8 h-8 text-hfi-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
         </div>
         <h3 class="font-display font-black text-2xl text-slate-900 mb-2">You&rsquo;re Registered!</h3>
-        <p id="register-success-text" class="text-sm text-slate-500 mb-6 leading-relaxed">We&rsquo;ve received your registration. Watch your inbox and phone for confirmation.</p>
+        <p id="register-success-text" class="text-sm text-slate-500 mb-6 leading-relaxed">We&rsquo;ve received your registration. A confirmation email with your program date, venue and time is on its way to your inbox.</p>
         <button onclick="closeRegisterModal()" class="w-full bg-hfi-green hover:bg-emerald-700 text-white font-body font-bold text-[11px] uppercase tracking-[0.16em] px-6 py-3.5 transition">Done</button>
       </div>
     </div>
@@ -1412,6 +1415,53 @@
     }
 
     /* ===== PROGRAM REGISTRATION ===== */
+    /* Schedule shown in the automatic confirmation email (venue varies by city).
+       Edit these details here — they are sent to the registrant as Date/Venue/Time. */
+    const PROGRAM_SCHEDULE = {
+      'School Health Clubs Program': {
+        date: 'Ongoing — 2026 (weekly sessions)',
+        time: 'As scheduled by your school',
+        venue: { Kumasi: 'Partner basic school, Kumasi (venue shared after registration)',
+                 Accra: 'Partner basic school, Accra (venue shared after registration)',
+                 Takoradi: 'Partner basic school, Takoradi (venue shared after registration)' }
+      },
+      'Back-to-School WASH Drive': {
+        date: '1 September 2026',
+        time: '9:00 AM prompt',
+        venue: { Kumasi: 'To be announced', Accra: 'To be announced', Takoradi: 'To be announced' }
+      },
+      'NHIS Renewal Campaign': {
+        date: '15 November 2026',
+        time: '9:00 AM prompt',
+        venue: { Kumasi: 'To be announced', Accra: 'To be announced', Takoradi: 'To be announced' }
+      },
+      'Kidmas Xperience 2026': {
+        date: 'Saturday, 19 December 2026',
+        time: '9:00 AM prompt',
+        venue: { Kumasi: 'HECA Children\u2019s Home, Abuakwa Manhyia',
+                 Accra: 'Happy Home Orphanage, Kwashieman',
+                 Takoradi: 'To be announced' }
+      }
+    };
+
+    function fillRegisterSchedule() {
+      const program = document.getElementById('register-program').value;
+      const city = (document.getElementById('reg-city').value || '').trim();
+      const sched = PROGRAM_SCHEDULE[program];
+      document.getElementById('register-date').value = sched ? sched.date : 'To be announced';
+      document.getElementById('register-time').value = sched ? sched.time : '9:00 AM prompt';
+      let venue = 'To be announced';
+      if (sched) {
+        if (typeof sched.venue === 'string') {
+          venue = sched.venue.replace('{city}', city || 'your city');
+        } else {
+          const key = Object.keys(sched.venue).find(k => k.toLowerCase() === city.toLowerCase());
+          venue = key ? sched.venue[key] : 'To be announced';
+        }
+      }
+      document.getElementById('register-venue').value = venue;
+    }
+
     function openRegisterModal(program) {
       const modal = document.getElementById('register-modal');
       document.getElementById('register-program').value = program;
@@ -1426,6 +1476,7 @@
       form.reset();
       document.getElementById('register-program').value = program;
       document.getElementById('register-subject').value = 'Registration: ' + program;
+      fillRegisterSchedule();
       const btn = document.getElementById('register-submit');
       btn.disabled = false;
       btn.textContent = 'Submit';
@@ -1470,6 +1521,8 @@
     document.getElementById('register-modal').addEventListener('click', function (e) {
       if (e.target === this) closeRegisterModal();
     });
+    /* update venue in confirmation email when the registrant picks their city */
+    document.getElementById('reg-city').addEventListener('input', fillRegisterSchedule);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeRegisterModal();
     });
