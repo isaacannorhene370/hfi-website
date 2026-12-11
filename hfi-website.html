@@ -614,6 +614,8 @@
               <span class="inline-flex items-center gap-2 text-white font-bold text-xs uppercase tracking-[0.14em] group-hover:gap-3 transition-all">
                 View Overview <span class="text-lg">&rarr;</span>
               </span>
+              <br/>
+              <button type="button" data-register data-program="School Health Clubs Program" class="register-btn mt-4 inline-flex items-center gap-2 bg-white text-hfi-green font-body font-bold text-[11px] uppercase tracking-[0.16em] px-7 py-3.5 hover:bg-slate-100 transition">Register</button>
             </div>
           </div>
           </div>
@@ -646,6 +648,7 @@
               <span data-status class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60 mb-2">Planned</span>
               <h3 class="font-display font-black text-lg text-white mb-2 leading-snug">Back-to-School WASH Drive</h3>
               <p class="text-white/80 text-sm leading-relaxed flex-1 mb-4">Handwashing stations and hygiene kits to 20 new basic schools at the start of the academic year.</p>
+              <button type="button" data-register data-program="Back-to-School WASH Drive" class="register-btn w-full mb-4 bg-white/15 text-white border border-white/40 font-body font-bold text-[11px] uppercase tracking-[0.16em] py-3 hover:bg-white hover:text-hfi-blue transition">Register Now</button>
               <div class="flex items-center justify-between pt-4 border-t border-white/20">
                 <span class="px-2 py-0.5 bg-white/20 text-white text-[10px] font-bold uppercase rounded">20 Schools</span>
                 <span class="text-white font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
@@ -669,6 +672,7 @@
               <span data-status class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60 mb-2">Planned</span>
               <h3 class="font-display font-black text-lg text-white mb-2 leading-snug">NHIS Renewal Campaign</h3>
               <p class="text-white/80 text-sm leading-relaxed flex-1 mb-4">Community-wide National Health Insurance Scheme registration and renewal support for families.</p>
+              <button type="button" data-register data-program="NHIS Renewal Campaign" class="register-btn w-full mb-4 bg-white/15 text-white border border-white/40 font-body font-bold text-[11px] uppercase tracking-[0.16em] py-3 hover:bg-white hover:text-hfi-blue transition">Register Now</button>
               <div class="flex items-center justify-between pt-4 border-t border-white/20">
                 <span class="px-2 py-0.5 bg-white/20 text-white text-[10px] font-bold uppercase rounded">All Branches</span>
                 <span class="text-white font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
@@ -693,6 +697,7 @@
               <span data-status class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-950/60 mb-2">Registration Open</span>
               <h3 class="font-display font-black text-lg text-slate-950 mb-2 leading-snug">Kidmas Xperience 2026</h3>
               <p class="text-slate-800 text-sm leading-relaxed flex-1 mb-4">Our biggest outreach yet&mdash;3 cities, free screenings, NHIS renewals, festive meals, and hygiene packs for 500+ children.</p>
+              <button type="button" data-register data-program="Kidmas Xperience 2026" class="register-btn w-full mb-4 bg-slate-950 text-hfi-yellow font-body font-bold text-[11px] uppercase tracking-[0.16em] py-3 hover:bg-slate-800 transition">Register Now</button>
               <div class="flex items-center justify-between pt-4 border-t border-slate-950/20">
                 <span class="px-2 py-0.5 bg-slate-950 text-hfi-yellow text-[10px] font-black uppercase rounded">500+ Kids</span>
                 <span class="text-slate-950 font-bold text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
@@ -1325,6 +1330,72 @@
     </div>
   </div>
 
+  <!-- REGISTER MODAL -->
+  <div id="register-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white max-w-md w-full p-8 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeRegisterModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-2xl leading-none">&times;</button>
+
+      <div id="register-form-view">
+        <p class="section-label text-hfi-green mb-2">Program Registration</p>
+        <h3 id="register-title" class="font-display font-black text-2xl text-slate-900 mb-2">Register</h3>
+        <p class="text-sm text-slate-500 mb-6 leading-relaxed">Save your spot. We&rsquo;ll reach out with confirmation and program details.</p>
+
+        <form id="register-form" action="https://formsubmit.co/healthyfuturenitiative25@gmail.com" method="POST">
+          <input type="hidden" name="_subject" id="register-subject" value="New Program Registration">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" id="register-next" value="">
+          <input type="hidden" name="Program" id="register-program" value="">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+          <div class="space-y-4 mb-5">
+            <div>
+              <label for="reg-name" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600 mb-1.5">Full Name *</label>
+              <input id="reg-name" type="text" name="Full Name" required autocomplete="name" placeholder="e.g. Ama Mensah"
+                class="w-full border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-hfi-green transition">
+            </div>
+            <div>
+              <label for="reg-email" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600 mb-1.5">Email Address *</label>
+              <input id="reg-email" type="email" name="Email" required autocomplete="email" placeholder="you@example.com"
+                class="w-full border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-hfi-green transition">
+            </div>
+            <div>
+              <label for="reg-phone" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600 mb-1.5">Phone Number *</label>
+              <input id="reg-phone" type="tel" name="Phone Number" required autocomplete="tel" placeholder="e.g. 024 000 0000" minlength="9" maxlength="20"
+                class="w-full border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-hfi-green transition">
+            </div>
+            <div>
+              <label for="reg-city" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600 mb-1.5">City / Location *</label>
+              <input id="reg-city" type="text" name="City / Location" required list="hfi-cities" autocomplete="address-level2" placeholder="e.g. Kumasi"
+                class="w-full border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-hfi-green transition">
+              <datalist id="hfi-cities">
+                <option value="Kumasi"></option>
+                <option value="Accra"></option>
+                <option value="Takoradi"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div id="register-status" class="hidden mb-4 border px-4 py-3 text-sm leading-relaxed"></div>
+
+          <div class="flex gap-3">
+            <button type="button" onclick="closeRegisterModal()" class="flex-1 border border-slate-300 text-slate-700 font-body font-bold text-[11px] uppercase tracking-[0.16em] px-6 py-3.5 hover:bg-slate-100 transition">Cancel</button>
+            <button type="submit" id="register-submit" class="flex-1 bg-hfi-green hover:bg-emerald-700 text-white font-body font-bold text-[11px] uppercase tracking-[0.16em] px-6 py-3.5 transition">Submit</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="register-success" class="hidden text-center py-6">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-hfi-green/10 flex items-center justify-center">
+          <svg class="w-8 h-8 text-hfi-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="font-display font-black text-2xl text-slate-900 mb-2">You&rsquo;re Registered!</h3>
+        <p id="register-success-text" class="text-sm text-slate-500 mb-6 leading-relaxed">We&rsquo;ve received your registration. Watch your inbox and phone for confirmation.</p>
+        <button onclick="closeRegisterModal()" class="w-full bg-hfi-green hover:bg-emerald-700 text-white font-body font-bold text-[11px] uppercase tracking-[0.16em] px-6 py-3.5 transition">Done</button>
+      </div>
+    </div>
+  </div>
+
   <!-- SCRIPTS -->
   <script>
     function toggleMobileMenu() {
@@ -1342,6 +1413,78 @@
       const modal = document.getElementById('donate-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+    }
+
+    /* ===== PROGRAM REGISTRATION ===== */
+    function openRegisterModal(program) {
+      const modal = document.getElementById('register-modal');
+      document.getElementById('register-program').value = program;
+      document.getElementById('register-subject').value = 'Registration: ' + program;
+      document.getElementById('register-title').textContent = program;
+      document.getElementById('register-next').value = window.location.origin + window.location.pathname + '?registered=1';
+      document.getElementById('register-form-view').classList.remove('hidden');
+      document.getElementById('register-success').classList.add('hidden');
+      const status = document.getElementById('register-status');
+      status.classList.add('hidden');
+      const form = document.getElementById('register-form');
+      form.reset();
+      document.getElementById('register-program').value = program;
+      document.getElementById('register-subject').value = 'Registration: ' + program;
+      const btn = document.getElementById('register-submit');
+      btn.disabled = false;
+      btn.textContent = 'Submit';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => { const n = document.getElementById('reg-name'); if (n) n.focus(); }, 120);
+    }
+
+    function closeRegisterModal() {
+      const modal = document.getElementById('register-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showRegisterStatus(msg, ok) {
+      const status = document.getElementById('register-status');
+      status.textContent = msg;
+      status.className = 'mb-4 border px-4 py-3 text-sm leading-relaxed ' +
+        (ok ? 'bg-hfi-green/10 border-hfi-green text-emerald-700'
+            : 'bg-hfi-red/10 border-hfi-red text-red-600');
+    }
+
+    /* native form POST — FormSubmit redirects back to ?registered=1 */
+    document.getElementById('register-form').addEventListener('submit', function () {
+      const btn = document.getElementById('register-submit');
+      btn.disabled = true;
+      btn.textContent = 'Submitting…';
+      document.getElementById('register-status').classList.add('hidden');
+    });
+
+    /* open register modal from any card button (stop the card's link navigation) */
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-register]');
+      if (btn) {
+        e.preventDefault();
+        e.stopPropagation();
+        openRegisterModal(btn.dataset.program || 'Program');
+      }
+    }, true);
+
+    /* close register modal on outside click / Escape */
+    document.getElementById('register-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeRegisterModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeRegisterModal();
+    });
+
+    /* native-form fallback return (?registered=1) */
+    if (window.location.search.indexOf('registered=1') !== -1) {
+      document.getElementById('register-form-view').classList.add('hidden');
+      document.getElementById('register-success').classList.remove('hidden');
+      document.getElementById('register-modal').classList.remove('hidden');
+      document.getElementById('register-modal').classList.add('flex');
+      window.history.replaceState({}, '', window.location.pathname);
     }
 
     function copyNumber(number, btn) {
@@ -1568,6 +1711,11 @@
       else to = 'blue';
       setTheme(card, from, to);
       setStatus(card, label);
+
+      /* registration only makes sense for current & upcoming programs */
+      Array.from(card.querySelectorAll('[data-register]')).forEach(b => {
+        b.style.display = status === 'past' ? 'none' : '';
+      });
 
       buckets[status].push({ card: card, start: start });
     });
