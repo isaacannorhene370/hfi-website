@@ -1341,11 +1341,12 @@
         <h3 id="register-title" class="font-display font-black text-2xl text-slate-900 mb-2">Register</h3>
         <p class="text-sm text-slate-500 mb-6 leading-relaxed">Save your spot. You&rsquo;ll instantly receive a confirmation email with the program date, venue and time for your city.</p>
 
-        <form id="register-form" action="https://formsubmit.app/f/ngtzvkpujm" method="POST">
+        <form id="register-form" action="https://formsubmit.co/healthyfuturenitiative25@gmail.com" method="POST">
           <input type="hidden" name="_subject" id="register-subject" value="New Program Registration">
-          <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_next" id="register-next" value="">
+          <input type="hidden" name="_url" id="register-url" value="">
+          <input type="hidden" name="_autoresponse" value="Thank you for registering with Healthy Future Initiative Ghana! Your spot is saved. Your program details — date, venue and time for your city — are listed below. Please arrive on time. If you have any questions, just reply to this email.">
           <input type="hidden" name="Program" id="register-program" value="">
           <input type="hidden" name="Date" id="register-date" value="">
           <input type="hidden" name="Venue" id="register-venue" value="">
@@ -1360,7 +1361,7 @@
             </div>
             <div>
               <label for="reg-email" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600 mb-1.5">Email Address *</label>
-              <input id="reg-email" type="email" name="Email" required autocomplete="email" placeholder="you@example.com"
+              <input id="reg-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"
                 class="w-full border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-hfi-green transition">
             </div>
             <div>
@@ -1472,7 +1473,6 @@
       document.getElementById('register-program').value = program;
       document.getElementById('register-subject').value = 'Registration: ' + program;
       document.getElementById('register-title').textContent = program;
-      document.getElementById('register-next').value = window.location.origin + window.location.pathname + '?registered=1';
       document.getElementById('register-form-view').classList.remove('hidden');
       document.getElementById('register-success').classList.add('hidden');
       const status = document.getElementById('register-status');
@@ -1482,6 +1482,9 @@
       document.getElementById('register-program').value = program;
       document.getElementById('register-subject').value = 'Registration: ' + program;
       fillRegisterSchedule();
+      /* set AFTER form.reset() — reset() would wipe these back to their empty defaults */
+      document.getElementById('register-next').value = window.location.origin + window.location.pathname + '?registered=1';
+      document.getElementById('register-url').value = window.location.origin + window.location.pathname;
       const btn = document.getElementById('register-submit');
       btn.disabled = false;
       btn.textContent = 'Submit';
