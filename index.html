@@ -57,6 +57,14 @@
     .dark .text-slate-300 { color: #cbd5e1; }
     .dark .text-slate-200 { color: #e2e8f0; }
 
+    /* ===== REGISTRATION INPUTS: keep typing visible in dark mode =====
+       The .dark rules above invert .text-slate-900 to near-white, but form fields
+       keep the browser's white background — force dark text on white fields. */
+    #register-form input:not([type="hidden"]) {
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
     /* NOTE: content-visibility removed — size mismatches (800px estimate vs
        585–2162px real) made the page height change mid-scroll, which caused
        scroll anchoring to fight the user's scroll (stuck/jumpy scrolling). */
