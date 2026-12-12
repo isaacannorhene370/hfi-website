@@ -46,6 +46,10 @@
     .ken-burns { animation: kenBurns 20s ease-in-out infinite alternate; }
     @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 5px rgba(244,180,0,0.4); } 50% { box-shadow: 0 0 20px rgba(244,180,0,0.8); } }
     .animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+    /* Mobile: kill paint-heavy infinite animations — keeps scrolling smooth on phones */
+    @media (max-width: 767px) {
+      .ken-burns, .animate-pulse-glow { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-white antialiased">
@@ -287,7 +291,6 @@
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
-        else entry.target.classList.remove('visible');
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
     revealElements.forEach(el => revealObserver.observe(el));

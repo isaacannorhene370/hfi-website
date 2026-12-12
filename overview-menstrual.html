@@ -108,7 +108,7 @@
   </footer>
   <script>
     const els = document.querySelectorAll('.reveal');
-    const obs = new IntersectionObserver(entries => entries.forEach(e => { e.isIntersecting ? e.target.classList.add('visible') : e.target.classList.remove('visible'); }), { threshold: 0.15 });
+    const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.15 });
     els.forEach(el => obs.observe(el));
   </script>
 </body>

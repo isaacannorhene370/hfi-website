@@ -387,7 +387,10 @@
     /* ===== PARALLAX CONTAINER ===== */
     .parallax-img {
       transform: scale(1.15);
-      will-change: transform;
+    }
+    /* Mobile: kill paint-heavy infinite animations — keeps scrolling smooth on phones */
+    @media (max-width: 767px) {
+      .ken-burns, .pulse-glow { animation: none !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       .ken-burns { animation: none !important; }
@@ -1587,8 +1590,6 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-        } else {
-          entry.target.classList.remove('visible');
         }
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
@@ -1621,9 +1622,6 @@
             }
           }
           requestAnimationFrame(animateCounter);
-        } else {
-          // Reset to 0 when out of view so it replays
-          entry.target.textContent = (entry.target.dataset.suffix || '') ? '0' + entry.target.dataset.suffix : '0';
         }
       });
     }, { threshold: 0.5 });
@@ -1632,6 +1630,7 @@
     // ===== SCROLL PROGRESS BAR + PARALLAX (single rAF-throttled handler) =====
     const progressBar = document.getElementById('scroll-progress');
     const parallaxElements = [...document.querySelectorAll('.parallax-img')];
+    const parallaxDisabled = matchMedia('(pointer: coarse)').matches; // skip on touch — parallax is the top cause of mobile scroll jank
     let scrollTicking = false;
     function updateScrollEffects() {
       scrollTicking = false;
@@ -1640,6 +1639,7 @@
       if (progressBar && docHeight > 0) {
         progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
       }
+      if (parallaxDisabled) return;
       // Parallax only for elements near/inside the viewport
       for (const el of parallaxElements) {
         const parent = el.parentElement;
