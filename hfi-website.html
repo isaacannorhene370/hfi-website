@@ -1516,12 +1516,85 @@
             : 'bg-hfi-red/10 border-hfi-red text-red-600');
     }
 
-    /* native form POST — FormSubmit redirects back to ?registered=1 */
-    document.getElementById('register-form').addEventListener('submit', function () {
+    /* ===== EmailJS: confirmation sent from HFI's own Gmail (instant, lands in Inbox) =====
+       Config empty → the site keeps the native FormSubmit flow unchanged. */
+    window.HFI_EMAILJS = { publicKey: '', serviceId: '', templateId: '' };
+    function hfiLoadEmailJS() {
+      if (window.emailjs) return Promise.resolve(true);
+      if (!window.HFI_EMAILJS.publicKey) return Promise.resolve(false);
+      if (!window.__hfiEjsLoad) {
+        window.__hfiEjsLoad = new Promise(function (resolve) {
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+          s.onload = function () {
+            try { window.emailjs.init({ publicKey: window.HFI_EMAILJS.publicKey }); resolve(true); }
+            catch (err) { resolve(false); }
+          };
+          s.onerror = function () { resolve(false); };
+          document.head.appendChild(s);
+        });
+      }
+      return window.__hfiEjsLoad;
+    }
+
+    /* Submit: owner notification via FormSubmit AJAX (unlimited, isaac + team CC) +
+       confirmation email from HFI's Gmail via EmailJS. Falls back to the native
+       FormSubmit POST (redirect flow) if the owner notification cannot be sent. */
+    document.getElementById('register-form').addEventListener('submit', function (e) {
       const btn = document.getElementById('register-submit');
+      const status = document.getElementById('register-status');
+      const form = e.target;
+      const cfg = window.HFI_EMAILJS;
+
+      /* EmailJS not configured → native POST (FormSubmit redirects back with ?registered=1) */
+      if (!cfg.publicKey) {
+        btn.disabled = true;
+        btn.textContent = 'Submitting…';
+        status.classList.add('hidden');
+        return;
+      }
+
+      e.preventDefault();
       btn.disabled = true;
       btn.textContent = 'Submitting…';
-      document.getElementById('register-status').classList.add('hidden');
+      status.classList.add('hidden');
+
+      const data = new FormData(form);
+      const params = {
+        to_email: data.get('email') || '',
+        to_name: data.get('Full Name') || '',
+        program: data.get('Program') || '',
+        date: data.get('Date') || '',
+        venue: data.get('Venue') || '',
+        time: data.get('Time') || '',
+        city: data.get('City') || '',
+        phone: data.get('Phone Number') || '',
+        reply_to: 'healthyfuturenitiative25@gmail.com'
+      };
+
+      /* 1) owner notification (isaac primary + team CC) via FormSubmit AJAX */
+      const owner = fetch('https://formsubmit.co/ajax/80171d5baf6a7740732a18e1e98bf026', { method: 'POST', body: data })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function () { return true; })
+        .catch(function () { return false; });
+
+      /* 2) confirmation email from HFI's Gmail via EmailJS */
+      const confirmation = hfiLoadEmailJS().then(function (ok) {
+        if (!ok) return false;
+        return window.emailjs.send(cfg.serviceId, cfg.templateId, params)
+          .then(function () { return true; })
+          .catch(function () { return false; });
+      });
+
+      Promise.all([owner, confirmation]).then(function (res) {
+        if (!res[0]) {
+          /* owner notification failed → native FormSubmit flow (autoresponse backup included) */
+          HTMLFormElement.prototype.submit.call(form);
+          return;
+        }
+        document.getElementById('register-form-view').classList.add('hidden');
+        document.getElementById('register-success').classList.remove('hidden');
+      });
     });
 
     /* open register modal from any card button (stop the card's link navigation) */
